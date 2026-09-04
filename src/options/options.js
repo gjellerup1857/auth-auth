@@ -150,8 +150,24 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  document.addEventListener('DOMContentLoaded', async function () {
+    await I18n.init();
     localizeStatic();
+    // 語言選單:顯示目前設定,切換後立即重譯整頁
+    try {
+      var langSel = $('langSelect');
+      if (langSel) {
+        langSel.value = I18n.getOverride();
+        langSel.addEventListener('change', async function () {
+          I18n.setLocale(langSel.value);
+          localizeStatic();
+          $('preview').innerHTML = '';
+          $('qrPreview').innerHTML = '';
+          pending = [];
+          await reload();
+        });
+      }
+    } catch (e) { /* ignore */ }
     reload();
     $('btnPreview').addEventListener('click', doPreview);
     $('btnImport').addEventListener('click', async function () {

@@ -376,5 +376,14 @@
   },
   "code_title": {
     "message": "点击复制"
+  },
+  "lang_title": {
+    "message": "显示语言"
+  },
+  "lang_auto": {
+    "message": "跟随浏览器 (自动)"
+  },
+  "lang_note": {
+    "message": "切换后立即生效。浏览器工具栏上的扩展名称仍跟随浏览器语言。"
   }
 }

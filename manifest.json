@@ -25,7 +25,7 @@
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*"],
-      "js": ["lib/jsQR.min.js", "src/common/i18n.js", "src/common/auth-core.js", "src/content/content.js"],
+      "js": ["lib/jsQR.min.js", "src/common/i18n.js", "src/common/locales.js", "src/common/auth-core.js", "src/content/content.js"],
       "run_at": "document_idle",
       "all_frames": false
     }

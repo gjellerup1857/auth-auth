@@ -376,5 +376,14 @@
   },
   "code_title": {
     "message": "Click to copy"
+  },
+  "lang_title": {
+    "message": "Display language"
+  },
+  "lang_auto": {
+    "message": "Follow browser (auto)"
+  },
+  "lang_note": {
+    "message": "Takes effect immediately. The extension name on the browser toolbar still follows the browser language."
   }
 }

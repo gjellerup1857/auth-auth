@@ -12,6 +12,21 @@
   <p class="muted"><span data-i18n="privacy_prefix">支援 Brave / Chrome / Edge。所有資料只存在本機 </span><code>chrome.storage.local</code><span data-i18n="privacy_suffix">,不會上傳。</span></p>
 
   <section class="card">
+    <h2 data-i18n="lang_title">顯示語言</h2>
+    <div class="row">
+      <select id="langSelect">
+        <option value="auto" data-i18n="lang_auto">跟隨瀏覽器 (自動)</option>
+        <option value="en">English</option>
+        <option value="zh_TW">繁體中文</option>
+        <option value="zh_CN">简体中文</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+      </select>
+    </div>
+    <p class="muted" data-i18n="lang_note">切換後立即生效。瀏覽器工具列上的擴充功能名稱仍跟隨瀏覽器語言。</p>
+  </section>
+
+  <section class="card">
     <h2 data-i18n="qr_sec_title">① 從網頁 QRCode 綁定</h2>
     <p data-i18n="qr_when">當網站顯示「綁定 Google 驗證器 / Authenticator」QRCode 時,有三種方式:</p>
     <ol>
@@ -70,6 +85,7 @@
 </div>
 <script src="../../lib/jsQR.min.js"></script>
 <script src="../common/i18n.js"></script>
+<script src="../common/locales.js"></script>
 <script src="../common/auth-core.js"></script>
 <script src="../common/store.js"></script>
 <script src="options.js"></script>

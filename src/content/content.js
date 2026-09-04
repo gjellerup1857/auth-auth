@@ -2,6 +2,8 @@
 (function () {
   'use strict';
 
+  try { if (typeof I18n !== 'undefined' && I18n.init) I18n.init(); } catch (e) { /* ignore */ }
+
   function decodeWithJsQR(imageData, w, h) {
     try {
       if (typeof jsQR === 'function') {

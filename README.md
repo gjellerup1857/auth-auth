@@ -48,7 +48,7 @@ On any 2FA login form, right-click inside the input → **“填入 2FA 驗證�
 - Click a code to copy · “複製全部代碼” (copy-all) · one-click **fill into the current page**
 - Export backup as JSON or as `otpauth://` .txt
 - Light theme, clean SVG icons, zero emoji in the UI
-- **Internationalized UI** — Traditional Chinese, Simplified Chinese, English, Japanese, Korean (auto-follows your browser language; all strings live in `_locales/`)
+- **Internationalized UI** — Traditional Chinese, Simplified Chinese, English, Japanese, Korean (auto-follows your browser language; override anytime from the options page; all strings live in `_locales/`)
 
 ## Screenshots
 

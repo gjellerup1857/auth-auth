@@ -376,5 +376,14 @@
   },
   "code_title": {
     "message": "클릭하여 복사"
+  },
+  "lang_title": {
+    "message": "표시 언어"
+  },
+  "lang_auto": {
+    "message": "브라우저 따름 (자동)"
+  },
+  "lang_note": {
+    "message": "전환 즉시 적용됩니다. 브라우저 툴바의 확장 프로그램 이름은 브라우저 언어를 따릅니다."
   }
 }

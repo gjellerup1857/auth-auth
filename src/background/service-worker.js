@@ -1,4 +1,4 @@
-importScripts('../common/i18n.js', '../common/auth-core.js');
+importScripts('../common/i18n.js', '../common/locales.js', '../common/auth-core.js');
 
 var FILL_PREFIX = 'fill:';
 
@@ -12,6 +12,7 @@ function entryTitle(e) {
 
 function rebuildMenus() {
   if (!chrome.contextMenus) return;
+  I18n.init().then(function () {
   try {
     chrome.contextMenus.removeAll(function () {
       chrome.contextMenus.create({
@@ -60,12 +61,13 @@ function rebuildMenus() {
       });
     });
   } catch (e) { /* 某些瀏覽器限制,忽略 */ }
+  });
 }
 
 function ensureContentScript(tabId) {
   return chrome.scripting.executeScript({
     target: { tabId: tabId },
-    files: ['lib/jsQR.min.js', 'src/common/i18n.js', 'src/common/auth-core.js', 'src/content/content.js']
+    files: ['lib/jsQR.min.js', 'src/common/i18n.js', 'src/common/locales.js', 'src/common/auth-core.js', 'src/content/content.js']
   });
 }
 

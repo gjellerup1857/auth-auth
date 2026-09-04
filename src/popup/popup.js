@@ -195,6 +195,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', async function () {
+    await I18n.init();
     localizeStatic();
     entries = await AuthStore.loadAll();
     await refreshCodes();
