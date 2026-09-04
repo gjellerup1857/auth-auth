@@ -1,0 +1,4 @@
+{
+  "appName": { "message": "Auth-Auth", "description": "Extension name" },
+  "appDesc": { "message": "For Brave / Chrome / Edge. Import all Authenticator 2FA keys, scan page QR codes to bind.", "description": "Extension description" }
+}

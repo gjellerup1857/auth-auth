@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Auth-Auth",
+  "short_name": "Auth-Auth",
+  "version": "1.0.0",
+  "description": "Auth-Auth: privacy-first, offline 2FA authenticator for Chrome/Edge/Brave. Import keys from every authenticator, scan page QR codes to bind, right-click to fill OTP codes.",
+  "default_locale": "zh_TW",
+  "minimum_chrome_version": "88",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Auth-Auth",
+    "default_popup": "src/popup/popup.html"
+  },
+  "options_page": "src/options/options.html",
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "permissions": ["storage", "activeTab", "scripting", "tabs", "contextMenus", "alarms", "clipboardWrite"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["lib/jsQR.min.js", "src/common/auth-core.js", "src/content/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/jsQR.min.js"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}

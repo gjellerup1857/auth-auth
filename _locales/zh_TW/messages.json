@@ -1,0 +1,4 @@
+{
+  "appName": { "message": "Auth-Auth", "description": "Extension name" },
+  "appDesc": { "message": "Brave / Chrome / Edge 通用。支援匯入所有 Authenticator 2FA 金鑰，一鍵掃描網頁 QRCode 綁定 Google 驗證器。", "description": "Extension description" }
+}

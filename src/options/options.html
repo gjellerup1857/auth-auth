@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2FA 驗證器 — 匯入 / 管理</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Auth-Auth — 匯入 / 管理</h1>
+  <p class="muted">支援 Brave / Chrome / Edge。所有資料只存在本機 <code>chrome.storage.local</code>,不會上傳。</p>
+
+  <section class="card">
+    <h2>① 從網頁 QRCode 綁定</h2>
+    <p>當網站顯示「綁定 Google 驗證器 / Authenticator」QRCode 時,有三種方式:</p>
+    <ol>
+      <li>在 QRCode 圖片上按 <b>右鍵 → 掃描此 QRCode 綁定到 2FA 驗證器</b></li>
+      <li>開插件 popup 按右上<b>掃描按鈕</b>掃描整頁</li>
+      <li>把 QRCode <b>截圖存檔後</b>用下方上傳辨識</li>
+    </ol>
+    <div class="row">
+      <input type="file" id="qrFile" accept="image/*">
+      <button id="btnDecodeFile" class="btn">辨識圖片 QRCode</button>
+    </div>
+    <div id="qrPreview"></div>
+    <canvas id="qrCanvas" style="display:none"></canvas>
+  </section>
+
+  <section class="card">
+    <h2>② 匯入所有 Authenticator 金鑰</h2>
+    <p>自動識別以下格式,可多筆一次貼上:</p>
+    <ul class="fmt">
+      <li><code>otpauth://totp/…?secret=XXX</code> (Google / Microsoft / 1Password 匯出)</li>
+      <li><code>otpauth-migration://offline?data=…</code> (Google Authenticator「匯出帳號」QR)</li>
+      <li>JSON (Aegis / 2FAS / Authy / Bitwarden 匯出)</li>
+      <li>CSV: <code>名稱,Secret,發行者</code></li>
+      <li>純 Secret (Base32),一行一組</li>
+    </ul>
+    <textarea id="importText" rows="7" placeholder="把匯出的 otpauth://、migration://、JSON、CSV 貼在這裡,一行一組也可以…"></textarea>
+    <div class="row">
+      <button id="btnPreview" class="btn">預覽解析</button>
+      <button id="btnImport" class="btn primary">確認匯入</button>
+      <input type="file" id="importFile" accept=".json,.csv,.txt,.png,.jpg,.jpeg,.webp">
+    </div>
+    <div id="preview"></div>
+  </section>
+
+  <section class="card">
+    <h2>③ 已儲存帳號 (<span id="count">0</span>)</h2>
+    <p class="muted">勾選「右鍵」可控制該帳號是否出現在網頁右鍵選單中(建議只勾常用的)。</p>
+    <div class="row">
+      <input id="search2" placeholder="搜尋…">
+      <button id="btnExportJson" class="btn small">匯出 JSON</button>
+      <button id="btnExportUri" class="btn small">匯出 otpauth.txt</button>
+      <button id="btnWipe" class="btn danger small">清空全部</button>
+    </div>
+    <div id="manageList"></div>
+  </section>
+
+  <section class="card">
+    <h2>安裝方式 (三個瀏覽器通用)</h2>
+    <ol>
+      <li>Brave: <code>brave://extensions</code> → 開「開發人員模式」→「載入未封裝項目」選此資料夾</li>
+      <li>Chrome: <code>chrome://extensions</code> 同上</li>
+      <li>Edge: <code>edge://extensions</code> → 開「開發人員模式」同上</li>
+    </ol>
+  </section>
+</div>
+<script src="../../lib/jsQR.min.js"></script>
+<script src="../common/auth-core.js"></script>
+<script src="../common/store.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
