@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Auth-Auth",
+  "name": "__MSG_app_name__",
   "short_name": "Auth-Auth",
-  "version": "1.0.0",
-  "description": "Auth-Auth: privacy-first, offline 2FA authenticator for Chrome/Edge/Brave. Import keys from every authenticator, scan page QR codes to bind, right-click to fill OTP codes.",
+  "version": "1.2.0",
+  "description": "__MSG_app_desc__",
   "default_locale": "zh_TW",
   "minimum_chrome_version": "88",
   "icons": {
@@ -13,7 +13,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Auth-Auth",
+    "default_title": "__MSG_action_title__",
     "default_popup": "src/popup/popup.html"
   },
   "options_page": "src/options/options.html",
@@ -25,7 +25,7 @@
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*"],
-      "js": ["lib/jsQR.min.js", "src/common/auth-core.js", "src/content/content.js"],
+      "js": ["lib/jsQR.min.js", "src/common/i18n.js", "src/common/auth-core.js", "src/content/content.js"],
       "run_at": "document_idle",
       "all_frames": false
     }

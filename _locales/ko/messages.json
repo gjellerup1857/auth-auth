@@ -1,0 +1,380 @@
+{
+  "app_name": {
+    "message": "만능 인증기 · 2FA 인증기"
+  },
+  "app_desc": {
+    "message": "프라이버시 우선, 오프라인 지원 2FA 인증기 (Chrome/Edge/Brave). 모든 인증기의 키를 가져오고, 페이지 QR 코드를 스캔해 바인딩하며, 우클릭으로 OTP 코드를 채울 수 있습니다."
+  },
+  "action_title": {
+    "message": "Auth-Auth — 2FA 인증 코드"
+  },
+  "subtitle": {
+    "message": "Brave · Chrome · Edge 지원"
+  },
+  "btn_scan_title": {
+    "message": "이 페이지의 QR 코드를 스캔해 바인딩"
+  },
+  "btn_manage_title": {
+    "message": "가져오기 / 관리"
+  },
+  "search_placeholder": {
+    "message": "계정 / 발급자 검색…"
+  },
+  "btn_add_manual": {
+    "message": "＋ 수동 추가"
+  },
+  "scan_default": {
+    "message": "이 페이지의 QR 코드를 스캔하는 중…"
+  },
+  "btn_close": {
+    "message": "닫기"
+  },
+  "f_name_placeholder": {
+    "message": "계정 이름 (예: user@gmail.com)"
+  },
+  "f_issuer_placeholder": {
+    "message": "발급자 (예: Google / GitHub)"
+  },
+  "f_secret_placeholder": {
+    "message": "시크릿 키 (Base32)"
+  },
+  "period_title": {
+    "message": "주기(초)"
+  },
+  "btn_save": {
+    "message": "저장"
+  },
+  "btn_cancel": {
+    "message": "취소"
+  },
+  "empty_title": {
+    "message": "아직 계정이 없습니다"
+  },
+  "empty_hint_1": {
+    "message": "우측 상단 스캔 버튼으로 웹페이지의 바인딩 QR 코드를 스캔하거나,"
+  },
+  "empty_hint_2": {
+    "message": "또는 우측 상단 설정 버튼으로 모든 인증기 키를 가져오세요."
+  },
+  "btn_copy_all": {
+    "message": "모든 코드 복사"
+  },
+  "toast_copied": {
+    "message": "$1 복사됨"
+  },
+  "toast_copy_fail": {
+    "message": "복사 실패"
+  },
+  "no_issuer": {
+    "message": "(발급자 없음)"
+  },
+  "btn_fill": {
+    "message": "입력"
+  },
+  "btn_edit": {
+    "message": "편집"
+  },
+  "btn_delete": {
+    "message": "삭제"
+  },
+  "btn_context": {
+    "message": "우클릭"
+  },
+  "btn_next": {
+    "message": "다음"
+  },
+  "confirm_delete": {
+    "message": "“$1”을(를) 삭제할까요?"
+  },
+  "toast_hidden_menu": {
+    "message": "우클릭 메뉴에서 숨김"
+  },
+  "toast_shown_menu": {
+    "message": "우클릭 메뉴에 표시"
+  },
+  "prompt_name_label": {
+    "message": "계정 이름:"
+  },
+  "prompt_issuer_label": {
+    "message": "발급자(비워도 됨):"
+  },
+  "scan_fail": {
+    "message": "스캔 실패: $1"
+  },
+  "scan_none": {
+    "message": "이 페이지에서 QR 코드를 찾을 수 없습니다. 바인딩 QR이 표시되었는지 확인하거나 QR 이미지를 우클릭해 주세요"
+  },
+  "scan_not_otp": {
+    "message": "$1개의 QR 코드를 찾았지만 모두 인증기 바인딩 코드가 아닙니다"
+  },
+  "scan_found": {
+    "message": "$1개의 바인딩 코드를 찾았습니다. 추가할 항목을 선택하세요:"
+  },
+  "scan_unparsable": {
+    "message": "QR 코드 내용을 인증기 계정으로 해석할 수 없습니다"
+  },
+  "btn_add_one": {
+    "message": "＋ 추가"
+  },
+  "btn_add_all": {
+    "message": "모두 추가 ($1)"
+  },
+  "toast_added": {
+    "message": "추가됨 (총 $1개)"
+  },
+  "toast_added_all": {
+    "message": "추가됨 — 총 $1개"
+  },
+  "toast_saved": {
+    "message": "저장됨"
+  },
+  "toast_save_fail": {
+    "message": "추가 실패: $1"
+  },
+  "default_name": {
+    "message": "이름 없음"
+  },
+  "updated_at": {
+    "message": "$1 업데이트됨"
+  },
+  "opt_title": {
+    "message": "Auth-Auth — 가져오기 / 관리"
+  },
+  "privacy_prefix": {
+    "message": "Brave / Chrome / Edge 지원. 모든 데이터는 로컬 ("
+  },
+  "privacy_suffix": {
+    "message": ") 에만 저장되며 업로드되지 않습니다."
+  },
+  "qr_sec_title": {
+    "message": "① 웹페이지 QR 코드로 바인딩"
+  },
+  "qr_when": {
+    "message": "웹사이트에 'Google OTP / Authenticator 바인딩' QR 코드가 표시되면 세 가지 방법이 있습니다:"
+  },
+  "qr_way1": {
+    "message": "QR 이미지를 우클릭 → '이 QR 코드를 스캔해 2FA 인증기에 바인딩'"
+  },
+  "qr_way2": {
+    "message": "플러그인 팝업을 열고 우측 상단 스캔 버튼으로 페이지 전체를 스캔"
+  },
+  "qr_way3": {
+    "message": "QR 코드를 스크린샷으로 저장 후 아래에 업로드"
+  },
+  "btn_decode_file": {
+    "message": "이미지 QR 코드 인식"
+  },
+  "import_sec_title": {
+    "message": "② 모든 인증기 키 가져오기"
+  },
+  "import_intro": {
+    "message": "다음 형식은 자동 인식됩니다. 여러 개를 한 번에 붙여넣을 수 있습니다:"
+  },
+  "fmt_otp_desc": {
+    "message": "(Google / Microsoft / 1Password 내보내기)"
+  },
+  "fmt_mig_desc": {
+    "message": "(Google Authenticator '계정 내보내기' QR)"
+  },
+  "fmt_json_desc": {
+    "message": "(Aegis / 2FAS / Authy / Bitwarden 내보내기)"
+  },
+  "fmt_csv_desc": {
+    "message": "이름, Secret, 발급자"
+  },
+  "fmt_plain_desc": {
+    "message": "순수 Secret (Base32), 줄당 하나"
+  },
+  "textarea_placeholder": {
+    "message": "내보낸 otpauth://, migration://, JSON, CSV를 붙여넣으세요 (한 줄에 하나도 가능)…"
+  },
+  "btn_preview": {
+    "message": "파싱 미리보기"
+  },
+  "btn_import": {
+    "message": "가져오기 확인"
+  },
+  "manage_sec_title": {
+    "message": "③ 저장된 계정"
+  },
+  "manage_hint": {
+    "message": "'우클릭' 체크로 페이지 우클릭 메뉴에 표시할 계정을 제어할 수 있습니다 (자주 쓰는 것만 권장)."
+  },
+  "search2_placeholder": {
+    "message": "검색…"
+  },
+  "btn_export_json": {
+    "message": "JSON 내보내기"
+  },
+  "btn_export_uri": {
+    "message": "otpauth.txt 내보내기"
+  },
+  "btn_wipe": {
+    "message": "전체 비우기"
+  },
+  "install_sec_title": {
+    "message": "설치 방법 (세 브라우저 공통)"
+  },
+  "install_open": {
+    "message": "→ '개발자 모드' 활성화 → '압축 해제된 확장 프로그램 로드'에서 이 폴더 선택"
+  },
+  "install_same": {
+    "message": "위와 동일"
+  },
+  "install_note": {
+    "message": "빌드가 필요 없게 설계되었습니다. 폴더를 그대로 로드하면 됩니다."
+  },
+  "alert_copied": {
+    "message": "복사됨"
+  },
+  "prompt_copy_link": {
+    "message": "이 링크 복사:"
+  },
+  "btn_rename": {
+    "message": "이름 변경"
+  },
+  "btn_copy_otp": {
+    "message": "otpauth 복사"
+  },
+  "label_context": {
+    "message": "우클릭"
+  },
+  "alert_hidden": {
+    "message": "“$1”이(가) 우클릭 메뉴에서 숨겨짐"
+  },
+  "alert_shown": {
+    "message": "“$1”이(가) 우클릭 메뉴에 표시됨"
+  },
+  "preview_empty": {
+    "message": "인식할 내용이 없습니다"
+  },
+  "preview_item": {
+    "message": "✓ $1 · $2/$3자리/$4초"
+  },
+  "decode_no_qr": {
+    "message": "이미지에서 QR 코드를 찾을 수 없습니다"
+  },
+  "decode_pick_first": {
+    "message": "QR 코드 스크린샷을 먼저 선택하세요"
+  },
+  "decode_bad": {
+    "message": "QR 코드를 찾을 수 없습니다. 스크린샷이 선명하고 QR 전체가 보이는지 확인하세요"
+  },
+  "qr_is_otp": {
+    "message": "✓ 인증기 바인딩 코드"
+  },
+  "qr_label": {
+    "message": "QR 내용"
+  },
+  "btn_add_account": {
+    "message": "이 계정 추가"
+  },
+  "alert_parse_fail": {
+    "message": "파싱 실패"
+  },
+  "alert_added_done": {
+    "message": "추가됨! 총 $1개"
+  },
+  "export_empty": {
+    "message": "내보낼 데이터가 없습니다"
+  },
+  "confirm_wipe1": {
+    "message": "$1개 전체를 지울까요? 먼저 백업을 내보내세요!"
+  },
+  "confirm_wipe2": {
+    "message": "최종 확인: 정말 전부 삭제할까요?"
+  },
+  "alert_import_bad": {
+    "message": "$1개가 무효입니다. 미리보기 확인: $2"
+  },
+  "alert_import_done": {
+    "message": "가져오기 완료! $1개 추가 — 총 $2개 (중복 자동 건너뜀)"
+  },
+  "alert_import_empty": {
+    "message": "가져올 계정이 없습니다"
+  },
+  "menu_scan_image": {
+    "message": "이 QR 코드를 스캔해 2FA 인증기에 바인딩"
+  },
+  "menu_scan_page": {
+    "message": "이 페이지의 QR 코드를 스캔해 2FA 바인딩"
+  },
+  "menu_fill": {
+    "message": "2FA 인증 코드 입력"
+  },
+  "menu_more": {
+    "message": "더 많은 계정… ($1개 더)"
+  },
+  "menu_all_hidden": {
+    "message": "모든 계정이 우클릭 메뉴에서 숨겨짐 (툴바 아이콘에서 열기)"
+  },
+  "menu_no_account": {
+    "message": "계정이 없습니다. 먼저 QR 코드를 스캔해 바인딩하세요"
+  },
+  "err_no_tab": {
+    "message": "현재 탭을 찾을 수 없습니다"
+  },
+  "err_unreadable": {
+    "message": "이 페이지를 읽을 수 없음 (chrome:// 또는 브라우저 설정 페이지일 수 있음. QR 스크린샷을 이용하세요)"
+  },
+  "err_secret_empty": {
+    "message": "Secret가 비어 있음"
+  },
+  "err_webcrypto": {
+    "message": "이 환경에서 WebCrypto를 지원하지 않음"
+  },
+  "err_b64_decode": {
+    "message": "이 환경에서 base64 디코딩을 지원하지 않음"
+  },
+  "err_b64_encode": {
+    "message": "이 환경에서 base64 인코딩을 지원하지 않음"
+  },
+  "err_secret_short": {
+    "message": "Secret이 너무 짧거나 유효하지 않음 (8자 이상 Base32)"
+  },
+  "err_secret_undecode": {
+    "message": "Secret이 유효하지 않음"
+  },
+  "err_secret_format": {
+    "message": "Secret 형식 오류: $1"
+  },
+  "err_varint": {
+    "message": "varint이 너무 김"
+  },
+  "err_wire": {
+    "message": "지원하지 않는 wire type $1"
+  },
+  "err_empty_content": {
+    "message": "내용이 비어 있음"
+  },
+  "err_item_unparse": {
+    "message": "$1번 항목: 해석 불가"
+  },
+  "err_item_otp": {
+    "message": "$1번 항목: otpauth 파싱 실패"
+  },
+  "err_item_migration": {
+    "message": "$1번 항목: migration 파싱 실패"
+  },
+  "err_item_invalid": {
+    "message": "$1번 항목: $2"
+  },
+  "err_line_migration": {
+    "message": "$1행: migration QR에 내용 없음"
+  },
+  "err_line_otp": {
+    "message": "$1행: otpauth 파싱 실패"
+  },
+  "err_line_unknown": {
+    "message": "$1행: 인식 불가 — otpauth://, migration://, CSV 또는 Base32 secret이어야 합니다"
+  },
+  "imported_name": {
+    "message": "가져온 계정"
+  },
+  "preview_more": {
+    "message": "…$1개의 오류 더 있음 (생략)"
+  },
+  "code_title": {
+    "message": "클릭하여 복사"
+  }
+}

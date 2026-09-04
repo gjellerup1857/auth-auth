@@ -1,4 +1,380 @@
 {
-  "appName": { "message": "Auth-Auth", "description": "Extension name" },
-  "appDesc": { "message": "Brave / Chrome / Edge 通用。支援匯入所有 Authenticator 2FA 金鑰，一鍵掃描網頁 QRCode 綁定 Google 驗證器。", "description": "Extension description" }
+  "app_name": {
+    "message": "通用 Authenticator · 2FA 驗證器"
+  },
+  "app_desc": {
+    "message": "隱私優先、離線可用的 2FA 驗證器 (Chrome/Edge/Brave)。匯入所有 Authenticator 金鑰、掃描網頁 QRCode 綁定、右鍵一鍵填入驗證碼。"
+  },
+  "action_title": {
+    "message": "Auth-Auth — 2FA 驗證碼"
+  },
+  "subtitle": {
+    "message": "Brave · Chrome · Edge 通用"
+  },
+  "btn_scan_title": {
+    "message": "掃描本頁 QRCode 綁定"
+  },
+  "btn_manage_title": {
+    "message": "匯入 / 管理"
+  },
+  "search_placeholder": {
+    "message": "搜尋帳號 / 發行者…"
+  },
+  "btn_add_manual": {
+    "message": "＋ 手動新增"
+  },
+  "scan_default": {
+    "message": "正在掃描本頁 QRCode…"
+  },
+  "btn_close": {
+    "message": "關閉"
+  },
+  "f_name_placeholder": {
+    "message": "帳號名稱 (例: user@gmail.com)"
+  },
+  "f_issuer_placeholder": {
+    "message": "發行者 (例: Google / GitHub)"
+  },
+  "f_secret_placeholder": {
+    "message": "金鑰 Secret (Base32)"
+  },
+  "period_title": {
+    "message": "週期(秒)"
+  },
+  "btn_save": {
+    "message": "儲存"
+  },
+  "btn_cancel": {
+    "message": "取消"
+  },
+  "empty_title": {
+    "message": "還沒有任何帳號"
+  },
+  "empty_hint_1": {
+    "message": "點右上掃描按鈕掃描網頁上的綁定 QRCode,"
+  },
+  "empty_hint_2": {
+    "message": "或點右上設定按鈕匯入所有 Authenticator 金鑰。"
+  },
+  "btn_copy_all": {
+    "message": "複製全部代碼"
+  },
+  "toast_copied": {
+    "message": "已複製 $1"
+  },
+  "toast_copy_fail": {
+    "message": "複製失敗"
+  },
+  "no_issuer": {
+    "message": "(無發行者)"
+  },
+  "btn_fill": {
+    "message": "填入"
+  },
+  "btn_edit": {
+    "message": "編輯"
+  },
+  "btn_delete": {
+    "message": "刪除"
+  },
+  "btn_context": {
+    "message": "右鍵"
+  },
+  "btn_next": {
+    "message": "下一組"
+  },
+  "confirm_delete": {
+    "message": "刪除「$1」?"
+  },
+  "toast_hidden_menu": {
+    "message": "已從右鍵選單隱藏"
+  },
+  "toast_shown_menu": {
+    "message": "已顯示於右鍵選單"
+  },
+  "prompt_name_label": {
+    "message": "帳號名稱:"
+  },
+  "prompt_issuer_label": {
+    "message": "發行者(可留空):"
+  },
+  "scan_fail": {
+    "message": "掃描失敗:$1"
+  },
+  "scan_none": {
+    "message": "本頁找不到 QRCode,請確認已顯示綁定 QR 或改用右鍵選單點圖片掃描"
+  },
+  "scan_not_otp": {
+    "message": "找到 $1 個 QRCode,但都不是驗證器綁定碼"
+  },
+  "scan_found": {
+    "message": "找到 $1 個綁定碼,選擇要加入的:"
+  },
+  "scan_unparsable": {
+    "message": "QRCode 內容無法解析為驗證器帳號"
+  },
+  "btn_add_one": {
+    "message": "＋ 加入"
+  },
+  "btn_add_all": {
+    "message": "全部加入 ($1)"
+  },
+  "toast_added": {
+    "message": "已加入 ($1 組)"
+  },
+  "toast_added_all": {
+    "message": "已加入,共 $1 組"
+  },
+  "toast_saved": {
+    "message": "已新增"
+  },
+  "toast_save_fail": {
+    "message": "新增失敗:$1"
+  },
+  "default_name": {
+    "message": "未命名"
+  },
+  "updated_at": {
+    "message": "更新於 $1"
+  },
+  "opt_title": {
+    "message": "Auth-Auth — 匯入 / 管理"
+  },
+  "privacy_prefix": {
+    "message": "支援 Brave / Chrome / Edge。所有資料只存在本機 "
+  },
+  "privacy_suffix": {
+    "message": ",不會上傳。"
+  },
+  "qr_sec_title": {
+    "message": "① 從網頁 QRCode 綁定"
+  },
+  "qr_when": {
+    "message": "當網站顯示「綁定 Google 驗證器 / Authenticator」QRCode 時,有三種方式:"
+  },
+  "qr_way1": {
+    "message": "在 QRCode 圖片上按右鍵 →「掃描此 QRCode 綁定到 2FA 驗證器」"
+  },
+  "qr_way2": {
+    "message": "開插件 popup 按右上掃描按鈕掃描整頁"
+  },
+  "qr_way3": {
+    "message": "把 QRCode 截圖存檔後用下方上傳辨識"
+  },
+  "btn_decode_file": {
+    "message": "辨識圖片 QRCode"
+  },
+  "import_sec_title": {
+    "message": "② 匯入所有 Authenticator 金鑰"
+  },
+  "import_intro": {
+    "message": "自動識別以下格式,可多筆一次貼上:"
+  },
+  "fmt_otp_desc": {
+    "message": "(Google / Microsoft / 1Password 匯出)"
+  },
+  "fmt_mig_desc": {
+    "message": "(Google Authenticator「匯出帳號」QR)"
+  },
+  "fmt_json_desc": {
+    "message": "(Aegis / 2FAS / Authy / Bitwarden 匯出)"
+  },
+  "fmt_csv_desc": {
+    "message": "名稱, Secret, 發行者"
+  },
+  "fmt_plain_desc": {
+    "message": "純 Secret (Base32),一行一組"
+  },
+  "textarea_placeholder": {
+    "message": "把匯出的 otpauth://、migration://、JSON、CSV 貼在這裡,一行一組也可以…"
+  },
+  "btn_preview": {
+    "message": "預覽解析"
+  },
+  "btn_import": {
+    "message": "確認匯入"
+  },
+  "manage_sec_title": {
+    "message": "③ 已儲存帳號"
+  },
+  "manage_hint": {
+    "message": "勾選「右鍵」可控制該帳號是否出現在網頁右鍵選單中(建議只勾常用的)。"
+  },
+  "search2_placeholder": {
+    "message": "搜尋…"
+  },
+  "btn_export_json": {
+    "message": "匯出 JSON"
+  },
+  "btn_export_uri": {
+    "message": "匯出 otpauth.txt"
+  },
+  "btn_wipe": {
+    "message": "清空全部"
+  },
+  "install_sec_title": {
+    "message": "安裝方式 (三個瀏覽器通用)"
+  },
+  "install_open": {
+    "message": "→ 開「開發人員模式」→「載入未封裝項目」→ 選此資料夾"
+  },
+  "install_same": {
+    "message": "同上"
+  },
+  "install_note": {
+    "message": "本專案刻意不需編譯,資料夾載入即可用。"
+  },
+  "alert_copied": {
+    "message": "已複製"
+  },
+  "prompt_copy_link": {
+    "message": "複製此連結:"
+  },
+  "btn_rename": {
+    "message": "改名"
+  },
+  "btn_copy_otp": {
+    "message": "複製 otpauth"
+  },
+  "label_context": {
+    "message": "右鍵"
+  },
+  "alert_hidden": {
+    "message": "已從右鍵選單隱藏「$1」"
+  },
+  "alert_shown": {
+    "message": "「$1」已顯示於右鍵選單"
+  },
+  "preview_empty": {
+    "message": "沒有可識別的內容"
+  },
+  "preview_item": {
+    "message": "✓ $1 · $2/$3 位/$4s"
+  },
+  "decode_no_qr": {
+    "message": "圖片中找不到 QRCode"
+  },
+  "decode_pick_first": {
+    "message": "請先選擇 QRCode 截圖"
+  },
+  "decode_bad": {
+    "message": "找不到 QRCode,請確認截圖清晰完整"
+  },
+  "qr_is_otp": {
+    "message": "✓ 驗證器綁定碼"
+  },
+  "qr_label": {
+    "message": "QR 內容"
+  },
+  "btn_add_account": {
+    "message": "加入此帳號"
+  },
+  "alert_parse_fail": {
+    "message": "解析失敗"
+  },
+  "alert_added_done": {
+    "message": "已加入!共 $1 組"
+  },
+  "export_empty": {
+    "message": "沒有資料可匯出"
+  },
+  "confirm_wipe1": {
+    "message": "確定清空全部 $1 組?請先匯出備份!"
+  },
+  "confirm_wipe2": {
+    "message": "再次確認:真的要刪除全部?"
+  },
+  "alert_import_bad": {
+    "message": "有 $1 筆無效,請先看預覽: $2"
+  },
+  "alert_import_done": {
+    "message": "匯入完成!新增 $1 組,共 $2 組 (重複已自動跳過)"
+  },
+  "alert_import_empty": {
+    "message": "沒有可匯入的帳號"
+  },
+  "menu_scan_image": {
+    "message": "掃描此 QRCode 綁定到 2FA 驗證器"
+  },
+  "menu_scan_page": {
+    "message": "掃描本頁 QRCode 綁定 2FA"
+  },
+  "menu_fill": {
+    "message": "填入 2FA 驗證碼"
+  },
+  "menu_more": {
+    "message": "更多帳號… (另有 $1 組)"
+  },
+  "menu_all_hidden": {
+    "message": "所有帳號已從右鍵選單隱藏 (在工具列圖示中開啟)"
+  },
+  "menu_no_account": {
+    "message": "尚無帳號,請先掃描 QR 綁定"
+  },
+  "err_no_tab": {
+    "message": "找不到目前分頁"
+  },
+  "err_unreadable": {
+    "message": "無法讀取本頁(可能是 chrome:// 或瀏覽器設定頁,請改用截圖/上傳 QR 圖片)"
+  },
+  "err_secret_empty": {
+    "message": "Secret 為空"
+  },
+  "err_webcrypto": {
+    "message": "此環境不支援 WebCrypto"
+  },
+  "err_b64_decode": {
+    "message": "環境不支援 base64 解碼"
+  },
+  "err_b64_encode": {
+    "message": "環境不支援 base64 編碼"
+  },
+  "err_secret_short": {
+    "message": "Secret 太短或無效(至少 8 個 base32 字元)"
+  },
+  "err_secret_undecode": {
+    "message": "Secret 無效"
+  },
+  "err_secret_format": {
+    "message": "Secret 格式錯誤:$1"
+  },
+  "err_varint": {
+    "message": "varint 過長"
+  },
+  "err_wire": {
+    "message": "不支援的 wire type $1"
+  },
+  "err_empty_content": {
+    "message": "內容為空"
+  },
+  "err_item_unparse": {
+    "message": "第 $1 筆:無法解析"
+  },
+  "err_item_otp": {
+    "message": "第 $1 筆:otpauth 解析失敗"
+  },
+  "err_item_migration": {
+    "message": "第 $1 筆:migration 解析失敗"
+  },
+  "err_item_invalid": {
+    "message": "第 $1 筆:$2"
+  },
+  "err_line_migration": {
+    "message": "第 $1 行:migration QR 無內容"
+  },
+  "err_line_otp": {
+    "message": "第 $1 行:otpauth 解析失敗"
+  },
+  "err_line_unknown": {
+    "message": "第 $1 行:無法識別,應為 otpauth://、migration://、CSV 或 Base32 secret"
+  },
+  "imported_name": {
+    "message": "匯入帳號"
+  },
+  "preview_more": {
+    "message": "…還有 $1 個錯誤未顯示"
+  },
+  "code_title": {
+    "message": "點擊複製"
+  }
 }

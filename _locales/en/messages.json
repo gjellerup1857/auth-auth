@@ -1,4 +1,380 @@
 {
-  "appName": { "message": "Auth-Auth", "description": "Extension name" },
-  "appDesc": { "message": "For Brave / Chrome / Edge. Import all Authenticator 2FA keys, scan page QR codes to bind.", "description": "Extension description" }
+  "app_name": {
+    "message": "Auth-Auth"
+  },
+  "app_desc": {
+    "message": "Privacy-first, offline 2FA authenticator for Chrome/Edge/Brave. Import keys from every authenticator, scan page QR codes to bind, right-click to fill OTP codes."
+  },
+  "action_title": {
+    "message": "Auth-Auth — 2FA codes"
+  },
+  "subtitle": {
+    "message": "Brave · Chrome · Edge universal"
+  },
+  "btn_scan_title": {
+    "message": "Scan this page's QR codes to bind"
+  },
+  "btn_manage_title": {
+    "message": "Import / manage"
+  },
+  "search_placeholder": {
+    "message": "Search accounts / issuers…"
+  },
+  "btn_add_manual": {
+    "message": "＋ Add manually"
+  },
+  "scan_default": {
+    "message": "Scanning this page for QR codes…"
+  },
+  "btn_close": {
+    "message": "Close"
+  },
+  "f_name_placeholder": {
+    "message": "Account name (e.g. user@gmail.com)"
+  },
+  "f_issuer_placeholder": {
+    "message": "Issuer (e.g. Google / GitHub)"
+  },
+  "f_secret_placeholder": {
+    "message": "Secret key (Base32)"
+  },
+  "period_title": {
+    "message": "Period (seconds)"
+  },
+  "btn_save": {
+    "message": "Save"
+  },
+  "btn_cancel": {
+    "message": "Cancel"
+  },
+  "empty_title": {
+    "message": "No accounts yet"
+  },
+  "empty_hint_1": {
+    "message": "Press the scan button (top right) to scan a binding QR code on a web page,"
+  },
+  "empty_hint_2": {
+    "message": "or press the settings button (top right) to import all Authenticator keys."
+  },
+  "btn_copy_all": {
+    "message": "Copy all codes"
+  },
+  "toast_copied": {
+    "message": "Copied $1"
+  },
+  "toast_copy_fail": {
+    "message": "Copy failed"
+  },
+  "no_issuer": {
+    "message": "(no issuer)"
+  },
+  "btn_fill": {
+    "message": "Fill"
+  },
+  "btn_edit": {
+    "message": "Edit"
+  },
+  "btn_delete": {
+    "message": "Delete"
+  },
+  "btn_context": {
+    "message": "Menu"
+  },
+  "btn_next": {
+    "message": "Next"
+  },
+  "confirm_delete": {
+    "message": "Delete “$1”?"
+  },
+  "toast_hidden_menu": {
+    "message": "Hidden from the right-click menu"
+  },
+  "toast_shown_menu": {
+    "message": "Shown in the right-click menu"
+  },
+  "prompt_name_label": {
+    "message": "Account name:"
+  },
+  "prompt_issuer_label": {
+    "message": "Issuer (optional):"
+  },
+  "scan_fail": {
+    "message": "Scan failed: $1"
+  },
+  "scan_none": {
+    "message": "No QR code found on this page — make sure the binding QR is visible, or right-click the QR image instead"
+  },
+  "scan_not_otp": {
+    "message": "Found $1 QR code(s), but none are authenticator binding codes"
+  },
+  "scan_found": {
+    "message": "Found $1 binding code(s) — choose which to add:"
+  },
+  "scan_unparsable": {
+    "message": "QR code content could not be parsed as an authenticator account"
+  },
+  "btn_add_one": {
+    "message": "＋ Add"
+  },
+  "btn_add_all": {
+    "message": "Add all ($1)"
+  },
+  "toast_added": {
+    "message": "Added ($1 total)"
+  },
+  "toast_added_all": {
+    "message": "Added — $1 total"
+  },
+  "toast_saved": {
+    "message": "Saved"
+  },
+  "toast_save_fail": {
+    "message": "Add failed: $1"
+  },
+  "default_name": {
+    "message": "Unnamed"
+  },
+  "updated_at": {
+    "message": "Updated $1"
+  },
+  "opt_title": {
+    "message": "Auth-Auth — Import / Manage"
+  },
+  "privacy_prefix": {
+    "message": "Works on Brave / Chrome / Edge. All data is stored only locally in "
+  },
+  "privacy_suffix": {
+    "message": " — nothing is uploaded."
+  },
+  "qr_sec_title": {
+    "message": "① Bind from a page QR code"
+  },
+  "qr_when": {
+    "message": "When a site shows its “Add to Google Authenticator / Authenticator” QR code, you have three options:"
+  },
+  "qr_way1": {
+    "message": "Right-click on the QR image → “Scan this QR code to bind to the 2FA authenticator”"
+  },
+  "qr_way2": {
+    "message": "Open the popup and press the scan button (top right) to scan the page"
+  },
+  "qr_way3": {
+    "message": "Screenshot the QR code and upload it below"
+  },
+  "btn_decode_file": {
+    "message": "Decode QR image"
+  },
+  "import_sec_title": {
+    "message": "② Import all Authenticator keys"
+  },
+  "import_intro": {
+    "message": "The following formats are auto-detected — you can paste several at once:"
+  },
+  "fmt_otp_desc": {
+    "message": "(Google / Microsoft / 1Password exports)"
+  },
+  "fmt_mig_desc": {
+    "message": "(Google Authenticator “Export accounts” QR)"
+  },
+  "fmt_json_desc": {
+    "message": "(Aegis / 2FAS / Authy / Bitwarden exports)"
+  },
+  "fmt_csv_desc": {
+    "message": "name, secret, issuer"
+  },
+  "fmt_plain_desc": {
+    "message": "plain Secret (Base32), one per line"
+  },
+  "textarea_placeholder": {
+    "message": "Paste exported otpauth://, migration://, JSON or CSV here — one per line is fine too…"
+  },
+  "btn_preview": {
+    "message": "Preview parsing"
+  },
+  "btn_import": {
+    "message": "Confirm import"
+  },
+  "manage_sec_title": {
+    "message": "③ Saved accounts"
+  },
+  "manage_hint": {
+    "message": "Tick “Menu” to control which accounts appear in the page's right-click menu (recommended: only your most-used)."
+  },
+  "search2_placeholder": {
+    "message": "Search…"
+  },
+  "btn_export_json": {
+    "message": "Export JSON"
+  },
+  "btn_export_uri": {
+    "message": "Export otpauth.txt"
+  },
+  "btn_wipe": {
+    "message": "Clear all"
+  },
+  "install_sec_title": {
+    "message": "Install (same on all three browsers)"
+  },
+  "install_open": {
+    "message": "→ enable “Developer mode” → “Load unpacked” and select this folder"
+  },
+  "install_same": {
+    "message": "same as above"
+  },
+  "install_note": {
+    "message": "No build step is needed by design — just load the folder as-is."
+  },
+  "alert_copied": {
+    "message": "Copied"
+  },
+  "prompt_copy_link": {
+    "message": "Copy this link:"
+  },
+  "btn_rename": {
+    "message": "Rename"
+  },
+  "btn_copy_otp": {
+    "message": "Copy otpauth"
+  },
+  "label_context": {
+    "message": "Menu"
+  },
+  "alert_hidden": {
+    "message": "“$1” is hidden from the right-click menu"
+  },
+  "alert_shown": {
+    "message": "“$1” is now shown in the right-click menu"
+  },
+  "preview_empty": {
+    "message": "Nothing to recognize"
+  },
+  "preview_item": {
+    "message": "✓ $1 · $2/$3-digit/$4s"
+  },
+  "decode_no_qr": {
+    "message": "No QR code found in the image"
+  },
+  "decode_pick_first": {
+    "message": "Pick a QR screenshot first"
+  },
+  "decode_bad": {
+    "message": "No QR code found — make sure the screenshot is clear and shows the full QR"
+  },
+  "qr_is_otp": {
+    "message": "✓ authenticator binding code"
+  },
+  "qr_label": {
+    "message": "QR content"
+  },
+  "btn_add_account": {
+    "message": "Add this account"
+  },
+  "alert_parse_fail": {
+    "message": "Parse failed"
+  },
+  "alert_added_done": {
+    "message": "Added! $1 total"
+  },
+  "export_empty": {
+    "message": "Nothing to export"
+  },
+  "confirm_wipe1": {
+    "message": "Erase all $1 accounts? Export a backup first!"
+  },
+  "confirm_wipe2": {
+    "message": "Final check: really delete everything?"
+  },
+  "alert_import_bad": {
+    "message": "$1 invalid entries — check the preview: $2"
+  },
+  "alert_import_done": {
+    "message": "Import complete! Added $1 — $2 total (duplicates skipped)"
+  },
+  "alert_import_empty": {
+    "message": "Nothing to import"
+  },
+  "menu_scan_image": {
+    "message": "Scan this QR code to bind to the 2FA authenticator"
+  },
+  "menu_scan_page": {
+    "message": "Scan this page's QR codes to bind 2FA"
+  },
+  "menu_fill": {
+    "message": "Fill in the 2FA code"
+  },
+  "menu_more": {
+    "message": "More accounts… ($1 more)"
+  },
+  "menu_all_hidden": {
+    "message": "All accounts are hidden from the right-click menu (open from the toolbar icon)"
+  },
+  "menu_no_account": {
+    "message": "No accounts yet — scan a QR code to bind first"
+  },
+  "err_no_tab": {
+    "message": "No active tab found"
+  },
+  "err_unreadable": {
+    "message": "Unable to read this page (might be chrome:// or a browser settings page — use a QR screenshot instead)"
+  },
+  "err_secret_empty": {
+    "message": "Secret is empty"
+  },
+  "err_webcrypto": {
+    "message": "WebCrypto is not supported in this environment"
+  },
+  "err_b64_decode": {
+    "message": "base64 decoding is not supported in this environment"
+  },
+  "err_b64_encode": {
+    "message": "base64 encoding is not supported in this environment"
+  },
+  "err_secret_short": {
+    "message": "Secret is too short or invalid (at least 8 base32 characters)"
+  },
+  "err_secret_undecode": {
+    "message": "Secret is invalid"
+  },
+  "err_secret_format": {
+    "message": "Secret format error: $1"
+  },
+  "err_varint": {
+    "message": "varint is too long"
+  },
+  "err_wire": {
+    "message": "Unsupported wire type $1"
+  },
+  "err_empty_content": {
+    "message": "Content is empty"
+  },
+  "err_item_unparse": {
+    "message": "Entry $1: cannot parse"
+  },
+  "err_item_otp": {
+    "message": "Entry $1: otpauth parse failed"
+  },
+  "err_item_migration": {
+    "message": "Entry $1: migration parse failed"
+  },
+  "err_item_invalid": {
+    "message": "Entry $1: $2"
+  },
+  "err_line_migration": {
+    "message": "Line $1: migration QR has no content"
+  },
+  "err_line_otp": {
+    "message": "Line $1: otpauth parse failed"
+  },
+  "err_line_unknown": {
+    "message": "Line $1: unrecognized — expected otpauth://, migration://, CSV or a Base32 secret"
+  },
+  "imported_name": {
+    "message": "Imported account"
+  },
+  "preview_more": {
+    "message": "…$1 more errors not shown"
+  },
+  "code_title": {
+    "message": "Click to copy"
+  }
 }

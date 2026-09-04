@@ -1,0 +1,380 @@
+{
+  "app_name": {
+    "message": "万能オーセンティケーター · 2FA 認証器"
+  },
+  "app_desc": {
+    "message": "プライバシー優先・オフライン対応の 2FA 認証アプリ (Chrome/Edge/Brave)。すべてのオーセンティケーターのキーをインポートし、ページの QR コードをスキャンして登録、右クリックで認証コードを入力できます。"
+  },
+  "action_title": {
+    "message": "Auth-Auth — 2FA 認証コード"
+  },
+  "subtitle": {
+    "message": "Brave · Chrome · Edge 対応"
+  },
+  "btn_scan_title": {
+    "message": "このページの QR コードをスキャンして登録"
+  },
+  "btn_manage_title": {
+    "message": "インポート / 管理"
+  },
+  "search_placeholder": {
+    "message": "アカウント / 発行者を検索…"
+  },
+  "btn_add_manual": {
+    "message": "＋ 手動追加"
+  },
+  "scan_default": {
+    "message": "このページの QR コードをスキャン中…"
+  },
+  "btn_close": {
+    "message": "閉じる"
+  },
+  "f_name_placeholder": {
+    "message": "アカウント名 (例: user@gmail.com)"
+  },
+  "f_issuer_placeholder": {
+    "message": "発行者 (例: Google / GitHub)"
+  },
+  "f_secret_placeholder": {
+    "message": "シークレットキー (Base32)"
+  },
+  "period_title": {
+    "message": "周期(秒)"
+  },
+  "btn_save": {
+    "message": "保存"
+  },
+  "btn_cancel": {
+    "message": "キャンセル"
+  },
+  "empty_title": {
+    "message": "まだアカウントがありません"
+  },
+  "empty_hint_1": {
+    "message": "右上のスキャンボタンでページの登録 QR コードをスキャンするか、"
+  },
+  "empty_hint_2": {
+    "message": "または右上の設定ボタンからすべてのオーセンティケーターのキーをインポートしてください。"
+  },
+  "btn_copy_all": {
+    "message": "すべてのコードをコピー"
+  },
+  "toast_copied": {
+    "message": "$1 をコピーしました"
+  },
+  "toast_copy_fail": {
+    "message": "コピーに失敗しました"
+  },
+  "no_issuer": {
+    "message": "(発行者なし)"
+  },
+  "btn_fill": {
+    "message": "入力"
+  },
+  "btn_edit": {
+    "message": "編集"
+  },
+  "btn_delete": {
+    "message": "削除"
+  },
+  "btn_context": {
+    "message": "右クリック"
+  },
+  "btn_next": {
+    "message": "次へ"
+  },
+  "confirm_delete": {
+    "message": "「$1」を削除しますか?"
+  },
+  "toast_hidden_menu": {
+    "message": "右クリックメニューから非表示にしました"
+  },
+  "toast_shown_menu": {
+    "message": "右クリックメニューに表示しました"
+  },
+  "prompt_name_label": {
+    "message": "アカウント名:"
+  },
+  "prompt_issuer_label": {
+    "message": "発行者(空欄可):"
+  },
+  "scan_fail": {
+    "message": "スキャンに失敗しました:$1"
+  },
+  "scan_none": {
+    "message": "このページに QR コードが見つかりません。登録 QR が表示されているか確認するか、QR 画像を右クリックしてください"
+  },
+  "scan_not_otp": {
+    "message": "$1 個の QR コードが見つかりましたが、いずれも認証アプリの登録コードではありません"
+  },
+  "scan_found": {
+    "message": "$1 件の登録コードが見つかりました。追加するものを選択してください:"
+  },
+  "scan_unparsable": {
+    "message": "QR コードの内容を認証アプリのアカウントとして解析できません"
+  },
+  "btn_add_one": {
+    "message": "＋ 追加"
+  },
+  "btn_add_all": {
+    "message": "すべて追加 ($1)"
+  },
+  "toast_added": {
+    "message": "追加しました (計 $1 件)"
+  },
+  "toast_added_all": {
+    "message": "追加しました — 計 $1 件"
+  },
+  "toast_saved": {
+    "message": "保存しました"
+  },
+  "toast_save_fail": {
+    "message": "追加に失敗しました:$1"
+  },
+  "default_name": {
+    "message": "未命名"
+  },
+  "updated_at": {
+    "message": "$1 更新"
+  },
+  "opt_title": {
+    "message": "Auth-Auth — インポート / 管理"
+  },
+  "privacy_prefix": {
+    "message": "Brave / Chrome / Edge 対応。すべてのデータは端末内 ("
+  },
+  "privacy_suffix": {
+    "message": ") のみに保存され、アップロードされません。"
+  },
+  "qr_sec_title": {
+    "message": "① ページの QR コードから登録"
+  },
+  "qr_when": {
+    "message": "サイトに「Google 認証アプリ / オーセンティケーターに追加」の QR コードが表示されたら、3 つの方法があります:"
+  },
+  "qr_way1": {
+    "message": "QR 画像を右クリック →「この QR コードをスキャンして 2FA 認証アプリに登録」"
+  },
+  "qr_way2": {
+    "message": "ポップアップを開き、右上のスキャンボタンでページ全体をスキャン"
+  },
+  "qr_way3": {
+    "message": "QR コードをスクリーンショットして下からアップロード"
+  },
+  "btn_decode_file": {
+    "message": "画像の QR コードを解読"
+  },
+  "import_sec_title": {
+    "message": "② すべてのオーセンティケーターのキーをインポート"
+  },
+  "import_intro": {
+    "message": "以下の形式は自動判定されます。複数をまとめて貼り付け可能:"
+  },
+  "fmt_otp_desc": {
+    "message": "(Google / Microsoft / 1Password のエクスポート)"
+  },
+  "fmt_mig_desc": {
+    "message": "(Google Authenticator「アカウントをエクスポート」QR)"
+  },
+  "fmt_json_desc": {
+    "message": "(Aegis / 2FAS / Authy / Bitwarden のエクスポート)"
+  },
+  "fmt_csv_desc": {
+    "message": "名前, Secret, 発行者"
+  },
+  "fmt_plain_desc": {
+    "message": "プレーンな Secret (Base32)、1 行 1 件"
+  },
+  "textarea_placeholder": {
+    "message": "エクスポートした otpauth://、migration://、JSON、CSV を貼り付け(1 行 1 件でも可)…"
+  },
+  "btn_preview": {
+    "message": "解析プレビュー"
+  },
+  "btn_import": {
+    "message": "インポートを確認"
+  },
+  "manage_sec_title": {
+    "message": "③ 保存済みアカウント"
+  },
+  "manage_hint": {
+    "message": "「右クリック」のチェックで、ページの右クリックメニューに表示するアカウントを制御できます (よく使うものだけ推奨)。"
+  },
+  "search2_placeholder": {
+    "message": "検索…"
+  },
+  "btn_export_json": {
+    "message": "JSON をエクスポート"
+  },
+  "btn_export_uri": {
+    "message": "otpauth.txt をエクスポート"
+  },
+  "btn_wipe": {
+    "message": "すべて削除"
+  },
+  "install_sec_title": {
+    "message": "インストール方法 (3 ブラウザ共通)"
+  },
+  "install_open": {
+    "message": "→「デベロッパーモード」を有効に →「展開されていない拡張機能を読み込む」でこのフォルダを選択"
+  },
+  "install_same": {
+    "message": "上と同じ"
+  },
+  "install_note": {
+    "message": "ビルド不要の設計です。フォルダをそのまま読み込むだけ。"
+  },
+  "alert_copied": {
+    "message": "コピーしました"
+  },
+  "prompt_copy_link": {
+    "message": "このリンクをコピー:"
+  },
+  "btn_rename": {
+    "message": "名前変更"
+  },
+  "btn_copy_otp": {
+    "message": "otpauth をコピー"
+  },
+  "label_context": {
+    "message": "右クリック"
+  },
+  "alert_hidden": {
+    "message": "「$1」を右クリックメニューから非表示にしました"
+  },
+  "alert_shown": {
+    "message": "「$1」を右クリックメニューに表示しました"
+  },
+  "preview_empty": {
+    "message": "認識できる内容がありません"
+  },
+  "preview_item": {
+    "message": "✓ $1 · $2/$3桁/$4秒"
+  },
+  "decode_no_qr": {
+    "message": "画像に QR コードが見つかりません"
+  },
+  "decode_pick_first": {
+    "message": "QR コードのスクリーンショットを先に選択してください"
+  },
+  "decode_bad": {
+    "message": "QR コードが見つかりません。スクリーンショットが鮮明で QR 全体が写っているか確認してください"
+  },
+  "qr_is_otp": {
+    "message": "✓ 認証アプリの登録コード"
+  },
+  "qr_label": {
+    "message": "QR の内容"
+  },
+  "btn_add_account": {
+    "message": "このアカウントを追加"
+  },
+  "alert_parse_fail": {
+    "message": "解析に失敗しました"
+  },
+  "alert_added_done": {
+    "message": "追加しました!計 $1 件"
+  },
+  "export_empty": {
+    "message": "エクスポートするデータがありません"
+  },
+  "confirm_wipe1": {
+    "message": "$1 件すべてを削除しますか?先にバックアップをエクスポートしてください!"
+  },
+  "confirm_wipe2": {
+    "message": "最終確認:本当にすべて削除しますか?"
+  },
+  "alert_import_bad": {
+    "message": "$1 件が無効です。プレビューを確認: $2"
+  },
+  "alert_import_done": {
+    "message": "インポート完了!$1 件追加 — 計 $2 件 (重複は自動スキップ)"
+  },
+  "alert_import_empty": {
+    "message": "インポートするアカウントがありません"
+  },
+  "menu_scan_image": {
+    "message": "この QR コードをスキャンして 2FA 認証アプリに登録"
+  },
+  "menu_scan_page": {
+    "message": "このページの QR コードをスキャンして 2FA に登録"
+  },
+  "menu_fill": {
+    "message": "2FA 認証コードを入力"
+  },
+  "menu_more": {
+    "message": "その他のアカウント… (あと $1 件)"
+  },
+  "menu_all_hidden": {
+    "message": "すべてのアカウントを右クリックメニューから非表示にしています (ツールバーのアイコンから開けます)"
+  },
+  "menu_no_account": {
+    "message": "アカウントがありません。まず QR コードをスキャンして登録してください"
+  },
+  "err_no_tab": {
+    "message": "現在のタブが見つかりません"
+  },
+  "err_unreadable": {
+    "message": "このページを読み取れません (chrome:// やブラウザ設定ページの可能性があります。QR のスクリーンショットを利用してください)"
+  },
+  "err_secret_empty": {
+    "message": "Secret が空です"
+  },
+  "err_webcrypto": {
+    "message": "この環境では WebCrypto を利用できません"
+  },
+  "err_b64_decode": {
+    "message": "この環境は base64 デコードをサポートしていません"
+  },
+  "err_b64_encode": {
+    "message": "この環境は base64 エンコードをサポートしていません"
+  },
+  "err_secret_short": {
+    "message": "Secret が短すぎるか無効です (最低 8 文字の Base32)"
+  },
+  "err_secret_undecode": {
+    "message": "Secret が無効です"
+  },
+  "err_secret_format": {
+    "message": "Secret の形式エラー:$1"
+  },
+  "err_varint": {
+    "message": "varint が長すぎます"
+  },
+  "err_wire": {
+    "message": "未対応の wire type $1"
+  },
+  "err_empty_content": {
+    "message": "内容が空です"
+  },
+  "err_item_unparse": {
+    "message": "$1 件目:解析できません"
+  },
+  "err_item_otp": {
+    "message": "$1 件目:otpauth の解析に失敗しました"
+  },
+  "err_item_migration": {
+    "message": "$1 件目:migration の解析に失敗しました"
+  },
+  "err_item_invalid": {
+    "message": "$1 件目:$2"
+  },
+  "err_line_migration": {
+    "message": "$1 行目:migration QR に内容がありません"
+  },
+  "err_line_otp": {
+    "message": "$1 行目:otpauth の解析に失敗しました"
+  },
+  "err_line_unknown": {
+    "message": "$1 行目:認識できません — otpauth://、migration://、CSV または Base32 の Secret を想定しています"
+  },
+  "imported_name": {
+    "message": "インポートしたアカウント"
+  },
+  "preview_more": {
+    "message": "…他 $1 件のエラーは省略"
+  },
+  "code_title": {
+    "message": "クリックでコピー"
+  }
+}

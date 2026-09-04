@@ -4,6 +4,19 @@
   var pending = [];
   var all = [];
   var $ = function (id) { return document.getElementById(id); };
+  var t = function (k, s) { return I18n.t(k, s); };
+
+  function localizeStatic() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
+      el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+    });
+  }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
 
@@ -22,29 +35,29 @@
       var div = document.createElement('div');
       div.className = 'mrow';
       div.innerHTML = '<span class="grow"></span><code></code>' +
-        '<button class="btn small" data-a="edit">改名</button>' +
-        '<button class="btn small" data-a="uri">複製 otpauth</button>' +
-        '<button class="btn small" data-a="del">刪除</button>' +
-        '<label class="menu-tog" title="是否顯示在右鍵選單"><input type="checkbox" data-a="menu">右鍵</label>';
+        '<button class="btn small" data-a="edit">' + t('btn_rename') + '</button>' +
+        '<button class="btn small" data-a="uri">' + t('btn_copy_otp') + '</button>' +
+        '<button class="btn small" data-a="del">' + t('btn_delete') + '</button>' +
+        '<label class="menu-tog" title="' + t('label_context') + '"><input type="checkbox" data-a="menu">' + t('label_context') + '</label>';
       div.querySelector('.grow').textContent = (e.issuer ? e.issuer + ' · ' : '') + e.name + ' (' + e.algorithm + '/' + e.digits + '/' + (e.period || 30) + 's)';
       div.querySelector('code').textContent = e.secret.slice(0, 20) + '…';
       div.querySelector('[data-a="uri"]').addEventListener('click', function () {
         var u = AuthCore.buildOtpAuthUrl(e);
         (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(
-          function () { alert('已複製'); }, function () { prompt('複製此連結:', u); });
+          function () { alert(t('alert_copied')); }, function () { prompt(t('prompt_copy_link'), u); });
       });
       div.querySelector('[data-a="del"]').addEventListener('click', async function () {
-        if (!confirm('刪除「' + e.name + '」?')) return;
+        if (!confirm(t('confirm_delete', [e.name]))) return;
         all = all.filter(function (x) { return x.id !== e.id; });
         await AuthStore.saveAll(all);
         reload();
       });
       div.querySelector('[data-a="edit"]').addEventListener('click', async function () {
-        var name = prompt('帳號名稱:', e.name);
+        var name = prompt(t('prompt_name_label'), e.name);
         if (name === null) return;
-        var issuer = prompt('發行者(可留空):', e.issuer || '');
+        var issuer = prompt(t('prompt_issuer_label'), e.issuer || '');
         if (issuer === null) return;
-        e.name = String(name).trim() || '未命名';
+        e.name = String(name).trim() || t('default_name');
         e.issuer = String(issuer).trim();
         await AuthStore.saveAll(all);
         reload();
@@ -54,7 +67,7 @@
       menuCb.addEventListener('change', async function () {
         e.showInMenu = menuCb.checked;
         await AuthStore.saveAll(all);
-        alert(e.showInMenu === false ? '已從右鍵選單隱藏「' + e.name + '」' : '「' + e.name + '」已顯示於右鍵選單');
+        alert(e.showInMenu === false ? t('alert_hidden', [e.name]) : t('alert_shown', [e.name]));
       });
       box.appendChild(div);
     });
@@ -66,11 +79,11 @@
     pending = r.entries;
     var box = $('preview');
     box.innerHTML = '';
-    if (!pending.length && !r.errors.length) { box.innerHTML = '<div class="prev-item err">沒有可識別的內容</div>'; return; }
+    if (!pending.length && !r.errors.length) { box.innerHTML = '<div class="prev-item err">' + t('preview_empty') + '</div>'; return; }
     pending.forEach(function (e) {
       var d = document.createElement('div');
       d.className = 'prev-item';
-      d.textContent = '✓ ' + (e.issuer ? e.issuer + ' · ' : '') + e.name + ' · ' + e.algorithm + '/' + e.digits + '位/' + (e.period || 30) + 's';
+      d.textContent = t('preview_item', [(e.issuer ? e.issuer + ' · ' : '') + e.name, e.algorithm, e.digits, (e.period || 30)]);
       box.appendChild(d);
     });
     r.errors.slice(0, 10).forEach(function (err) {
@@ -82,7 +95,7 @@
     if (r.errors.length > 10) {
       var more = document.createElement('div');
       more.className = 'prev-item err';
-      more.textContent = '…還有 ' + (r.errors.length - 10) + ' 個錯誤未顯示';
+      more.textContent = t('preview_more', [r.errors.length - 10]);
       box.appendChild(more);
     }
   }
@@ -138,15 +151,16 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    localizeStatic();
     reload();
     $('btnPreview').addEventListener('click', doPreview);
     $('btnImport').addEventListener('click', async function () {
       doPreview();
-      if (!pending.length) { alert('沒有可匯入的帳號'); return; }
+      if (!pending.length) { alert(t('alert_import_empty')); return; }
       var bad = pending.map(AuthCore.validateEntry).filter(Boolean);
-      if (bad.length) { alert('有 ' + bad.length + ' 筆無效,請先看預覽: ' + bad[0]); return; }
+      if (bad.length) { alert(t('alert_import_bad', [bad.length, bad[0]])); return; }
       var r = await AuthStore.addMany(pending);
-      alert('匯入完成!新增 ' + r.added + ' 組,共 ' + r.total + ' 組 (重複已自動跳過)');
+      alert(t('alert_import_done', [r.added, r.total]));
       $('importText').value = '';
       $('preview').innerHTML = '';
       pending = [];
@@ -157,40 +171,40 @@
       if (!f) return;
       if (/image\//.test(f.type) || /\.(png|jpe?g|webp)$/i.test(f.name)) {
         var vals = await decodeFile(f);
-        if (!vals.length) { alert('圖片中找不到 QRCode'); return; }
+        if (!vals.length) { alert(t('decode_no_qr')); return; }
         $('importText').value = vals.join('\n');
         doPreview();
       } else {
-        var t = await f.text();
-        $('importText').value = t;
+        var txt = await f.text();
+        $('importText').value = txt;
         doPreview();
       }
       e.target.value = '';
     });
     $('btnDecodeFile').addEventListener('click', async function () {
       var f = $('qrFile').files[0];
-      if (!f) { alert('請先選擇 QRCode 截圖'); return; }
+      if (!f) { alert(t('decode_pick_first')); return; }
       var vals = await decodeFile(f);
       var box = $('qrPreview');
       box.innerHTML = '';
-      if (!vals.length) { box.innerHTML = '<div class="prev-item err">找不到 QRCode,請確認截圖清晰完整</div>'; return; }
+      if (!vals.length) { box.innerHTML = '<div class="prev-item err">' + t('decode_bad') + '</div>'; return; }
       vals.forEach(function (v) {
         var d = document.createElement('div');
         d.className = 'prev-item';
         var isOtp = /otpauth(-migration)?:\/\//i.test(v);
-        d.innerHTML = '<div>' + (isOtp ? '✓ 驗證器綁定碼' : 'QR 內容') + ': <code>' + esc(v.slice(0, 120)) + (v.length > 120 ? '…' : '') + '</code></div>';
+        d.innerHTML = '<div>' + (isOtp ? t('qr_is_otp') : t('qr_label')) + ': <code>' + esc(v.slice(0, 120)) + (v.length > 120 ? '…' : '') + '</code></div>';
         if (isOtp) {
           var btn = document.createElement('button');
           btn.className = 'btn primary';
-          btn.textContent = '加入此帳號';
+          btn.textContent = t('btn_add_account');
           btn.style.marginTop = '6px';
           btn.addEventListener('click', async function () {
             var es = [];
             if (/^otpauth-migration:/i.test(v)) es = AuthCore.parseMigrationUrl(v);
             else { var p = AuthCore.parseOtpAuthUrl(v); if (p) es = [p]; }
-            if (!es.length) { alert('解析失敗'); return; }
+            if (!es.length) { alert(t('alert_parse_fail')); return; }
             var r = await AuthStore.addMany(es);
-            alert('已加入!共 ' + r.total + ' 組');
+            alert(t('alert_added_done', [r.total]));
             reload();
           });
           d.appendChild(btn);
@@ -201,18 +215,18 @@
       });
     });
     $('btnExportJson').addEventListener('click', function () {
-      if (!all.length) { alert('沒有資料可匯出'); return; }
+      if (!all.length) { alert(t('export_empty')); return; }
       download('authenticator-backup.json', JSON.stringify(all.map(function (e) {
-        return { name: e.name, issuer: e.issuer, secret: e.secret, algorithm: e.algorithm, digits: e.digits, period: e.period, type: e.type, counter: e.counter };
+        return { name: e.name, issuer: e.issuer, secret: e.secret, algorithm: e.algorithm, digits: e.digits, period: e.period, type: e.type, counter: e.counter, showInMenu: e.showInMenu };
       }), null, 2));
     });
     $('btnExportUri').addEventListener('click', function () {
-      if (!all.length) { alert('沒有資料可匯出'); return; }
+      if (!all.length) { alert(t('export_empty')); return; }
       download('authenticator-backup.txt', all.map(function (e) { return AuthCore.buildOtpAuthUrl(e); }).join('\n'));
     });
     $('btnWipe').addEventListener('click', async function () {
-      if (!confirm('確定清空全部 ' + all.length + ' 組?請先匯出備份!')) return;
-      if (!confirm('再次確認:真的要刪除全部?')) return;
+      if (!confirm(t('confirm_wipe1', [all.length]))) return;
+      if (!confirm(t('confirm_wipe2'))) return;
       await AuthStore.saveAll([]);
       reload();
     });

@@ -1,0 +1,380 @@
+{
+  "app_name": {
+    "message": "通用 Authenticator · 2FA 验证器"
+  },
+  "app_desc": {
+    "message": "隐私优先、离线可用的 2FA 验证器 (Chrome/Edge/Brave)。导入所有 Authenticator 密钥、扫描网页二维码绑定、右键一键填入验证码。"
+  },
+  "action_title": {
+    "message": "Auth-Auth — 2FA 验证码"
+  },
+  "subtitle": {
+    "message": "Brave · Chrome · Edge 通用"
+  },
+  "btn_scan_title": {
+    "message": "扫描本页二维码绑定"
+  },
+  "btn_manage_title": {
+    "message": "导入 / 管理"
+  },
+  "search_placeholder": {
+    "message": "搜索账户 / 发行者…"
+  },
+  "btn_add_manual": {
+    "message": "＋ 手动新增"
+  },
+  "scan_default": {
+    "message": "正在扫描本页二维码…"
+  },
+  "btn_close": {
+    "message": "关闭"
+  },
+  "f_name_placeholder": {
+    "message": "账户名称 (例: user@gmail.com)"
+  },
+  "f_issuer_placeholder": {
+    "message": "发行者 (例: Google / GitHub)"
+  },
+  "f_secret_placeholder": {
+    "message": "密钥 Secret (Base32)"
+  },
+  "period_title": {
+    "message": "周期(秒)"
+  },
+  "btn_save": {
+    "message": "保存"
+  },
+  "btn_cancel": {
+    "message": "取消"
+  },
+  "empty_title": {
+    "message": "还没有任何账户"
+  },
+  "empty_hint_1": {
+    "message": "点右上扫描按钮扫描网页上的绑定二维码,"
+  },
+  "empty_hint_2": {
+    "message": "或点右上设置按钮导入所有 Authenticator 密钥。"
+  },
+  "btn_copy_all": {
+    "message": "复制全部代码"
+  },
+  "toast_copied": {
+    "message": "已复制 $1"
+  },
+  "toast_copy_fail": {
+    "message": "复制失败"
+  },
+  "no_issuer": {
+    "message": "(无发行者)"
+  },
+  "btn_fill": {
+    "message": "填入"
+  },
+  "btn_edit": {
+    "message": "编辑"
+  },
+  "btn_delete": {
+    "message": "删除"
+  },
+  "btn_context": {
+    "message": "右键"
+  },
+  "btn_next": {
+    "message": "下一组"
+  },
+  "confirm_delete": {
+    "message": "删除“$1”?"
+  },
+  "toast_hidden_menu": {
+    "message": "已从右键菜单隐藏"
+  },
+  "toast_shown_menu": {
+    "message": "已显示于右键菜单"
+  },
+  "prompt_name_label": {
+    "message": "账户名称:"
+  },
+  "prompt_issuer_label": {
+    "message": "发行者(可留空):"
+  },
+  "scan_fail": {
+    "message": "扫描失败:$1"
+  },
+  "scan_none": {
+    "message": "本页找不到二维码,请确认已显示绑定 QR 或改用右键菜单点图片扫描"
+  },
+  "scan_not_otp": {
+    "message": "找到 $1 个二维码,但都不是验证器绑定码"
+  },
+  "scan_found": {
+    "message": "找到 $1 个绑定码,选择要加入的:"
+  },
+  "scan_unparsable": {
+    "message": "二维码内容无法解析为验证器账户"
+  },
+  "btn_add_one": {
+    "message": "＋ 加入"
+  },
+  "btn_add_all": {
+    "message": "全部加入 ($1)"
+  },
+  "toast_added": {
+    "message": "已加入 ($1 组)"
+  },
+  "toast_added_all": {
+    "message": "已加入,共 $1 组"
+  },
+  "toast_saved": {
+    "message": "已新增"
+  },
+  "toast_save_fail": {
+    "message": "新增失败:$1"
+  },
+  "default_name": {
+    "message": "未命名"
+  },
+  "updated_at": {
+    "message": "更新于 $1"
+  },
+  "opt_title": {
+    "message": "Auth-Auth — 导入 / 管理"
+  },
+  "privacy_prefix": {
+    "message": "支持 Brave / Chrome / Edge。所有数据只存在本机 "
+  },
+  "privacy_suffix": {
+    "message": ",不会上传。"
+  },
+  "qr_sec_title": {
+    "message": "① 从网页二维码绑定"
+  },
+  "qr_when": {
+    "message": "当网站显示「绑定 Google 验证器 / Authenticator」二维码时,有三种方式:"
+  },
+  "qr_way1": {
+    "message": "在二维码图片上按右键 →「扫描此二维码绑定到 2FA 验证器」"
+  },
+  "qr_way2": {
+    "message": "开插件 popup 按右上扫描按钮扫描整页"
+  },
+  "qr_way3": {
+    "message": "把二维码截图存档后用下方上传识别"
+  },
+  "btn_decode_file": {
+    "message": "识别图片二维码"
+  },
+  "import_sec_title": {
+    "message": "② 导入所有 Authenticator 密钥"
+  },
+  "import_intro": {
+    "message": "自动识别以下格式,可多笔一次贴上:"
+  },
+  "fmt_otp_desc": {
+    "message": "(Google / Microsoft / 1Password 导出)"
+  },
+  "fmt_mig_desc": {
+    "message": "(Google Authenticator「导出账户」QR)"
+  },
+  "fmt_json_desc": {
+    "message": "(Aegis / 2FAS / Authy / Bitwarden 导出)"
+  },
+  "fmt_csv_desc": {
+    "message": "名称, Secret, 发行者"
+  },
+  "fmt_plain_desc": {
+    "message": "纯 Secret (Base32),一行一组"
+  },
+  "textarea_placeholder": {
+    "message": "把导出的 otpauth://、migration://、JSON、CSV 贴在这里,一行一组也可以…"
+  },
+  "btn_preview": {
+    "message": "预览解析"
+  },
+  "btn_import": {
+    "message": "确认导入"
+  },
+  "manage_sec_title": {
+    "message": "③ 已保存账户"
+  },
+  "manage_hint": {
+    "message": "勾选「右键」可控制该账户是否出现在网页右键菜单中(建议只勾常用的)。"
+  },
+  "search2_placeholder": {
+    "message": "搜索…"
+  },
+  "btn_export_json": {
+    "message": "导出 JSON"
+  },
+  "btn_export_uri": {
+    "message": "导出 otpauth.txt"
+  },
+  "btn_wipe": {
+    "message": "清空全部"
+  },
+  "install_sec_title": {
+    "message": "安装方式 (三个浏览器通用)"
+  },
+  "install_open": {
+    "message": "→ 开「开发人员模式」→「加载未打包的扩展」→ 选此文件夹"
+  },
+  "install_same": {
+    "message": "同上"
+  },
+  "install_note": {
+    "message": "本项目刻意不需编译,文件夹加载即可用。"
+  },
+  "alert_copied": {
+    "message": "已复制"
+  },
+  "prompt_copy_link": {
+    "message": "复制此链接:"
+  },
+  "btn_rename": {
+    "message": "改名"
+  },
+  "btn_copy_otp": {
+    "message": "复制 otpauth"
+  },
+  "label_context": {
+    "message": "右键"
+  },
+  "alert_hidden": {
+    "message": "已从右键菜单隐藏“$1”"
+  },
+  "alert_shown": {
+    "message": "“$1”已显示于右键菜单"
+  },
+  "preview_empty": {
+    "message": "没有可识别的内容"
+  },
+  "preview_item": {
+    "message": "✓ $1 · $2/$3 位/$4s"
+  },
+  "decode_no_qr": {
+    "message": "图片中找不到二维码"
+  },
+  "decode_pick_first": {
+    "message": "请先选择二维码截图"
+  },
+  "decode_bad": {
+    "message": "找不到二维码,请确认截图清晰完整"
+  },
+  "qr_is_otp": {
+    "message": "✓ 验证器绑定码"
+  },
+  "qr_label": {
+    "message": "QR 内容"
+  },
+  "btn_add_account": {
+    "message": "加入此账户"
+  },
+  "alert_parse_fail": {
+    "message": "解析失败"
+  },
+  "alert_added_done": {
+    "message": "已加入!共 $1 组"
+  },
+  "export_empty": {
+    "message": "没有数据可导出"
+  },
+  "confirm_wipe1": {
+    "message": "确定清空全部 $1 组?请先导出备份!"
+  },
+  "confirm_wipe2": {
+    "message": "再次确认:真的要删除全部?"
+  },
+  "alert_import_bad": {
+    "message": "有 $1 笔无效,请先看预览: $2"
+  },
+  "alert_import_done": {
+    "message": "导入完成!新增 $1 组,共 $2 组 (重复已自动跳过)"
+  },
+  "alert_import_empty": {
+    "message": "没有可导入的账户"
+  },
+  "menu_scan_image": {
+    "message": "扫描此二维码绑定到 2FA 验证器"
+  },
+  "menu_scan_page": {
+    "message": "扫描本页二维码绑定 2FA"
+  },
+  "menu_fill": {
+    "message": "填入 2FA 验证码"
+  },
+  "menu_more": {
+    "message": "更多账户… (另有 $1 个)"
+  },
+  "menu_all_hidden": {
+    "message": "所有账户已从右键菜单隐藏 (在工具栏图标中开启)"
+  },
+  "menu_no_account": {
+    "message": "尚无账户,请先扫描 QR 绑定"
+  },
+  "err_no_tab": {
+    "message": "找不到当前标签页"
+  },
+  "err_unreadable": {
+    "message": "无法读取本页(可能是 chrome:// 或浏览器设置页,请改用截图/上传 QR 图片)"
+  },
+  "err_secret_empty": {
+    "message": "Secret 为空"
+  },
+  "err_webcrypto": {
+    "message": "此环境不支持 WebCrypto"
+  },
+  "err_b64_decode": {
+    "message": "环境不支持 base64 解码"
+  },
+  "err_b64_encode": {
+    "message": "环境不支持 base64 编码"
+  },
+  "err_secret_short": {
+    "message": "Secret 太短或无效(至少 8 个 base32 字符)"
+  },
+  "err_secret_undecode": {
+    "message": "Secret 无效"
+  },
+  "err_secret_format": {
+    "message": "Secret 格式错误:$1"
+  },
+  "err_varint": {
+    "message": "varint 过长"
+  },
+  "err_wire": {
+    "message": "不支持的 wire type $1"
+  },
+  "err_empty_content": {
+    "message": "内容为空"
+  },
+  "err_item_unparse": {
+    "message": "第 $1 笔:无法解析"
+  },
+  "err_item_otp": {
+    "message": "第 $1 笔:otpauth 解析失败"
+  },
+  "err_item_migration": {
+    "message": "第 $1 笔:migration 解析失败"
+  },
+  "err_item_invalid": {
+    "message": "第 $1 笔:$2"
+  },
+  "err_line_migration": {
+    "message": "第 $1 行:migration QR 无内容"
+  },
+  "err_line_otp": {
+    "message": "第 $1 行:otpauth 解析失败"
+  },
+  "err_line_unknown": {
+    "message": "第 $1 行:无法识别,应为 otpauth://、migration://、CSV 或 Base32 secret"
+  },
+  "imported_name": {
+    "message": "导入账户"
+  },
+  "preview_more": {
+    "message": "…还有 $1 个错误未显示"
+  },
+  "code_title": {
+    "message": "点击复制"
+  }
+}

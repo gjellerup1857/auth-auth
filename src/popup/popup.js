@@ -6,23 +6,37 @@
   var filter = '';
 
   var $ = function (id) { return document.getElementById(id); };
+  var t = function (k, s) { return I18n.t(k, s); };
+
+  function localizeStatic() {
+    // data-i18n 元素: textContent / placeholder / title 翻譯
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
+      el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+    });
+  }
 
   function toast(msg) {
-    var t = document.createElement('div');
-    t.className = 'toast'; t.textContent = msg;
-    document.body.appendChild(t);
-    setTimeout(function () { t.remove(); }, 1800);
+    var tt = document.createElement('div');
+    tt.className = 'toast'; tt.textContent = msg;
+    document.body.appendChild(tt);
+    setTimeout(function () { tt.remove(); }, 1800);
   }
 
   function copyText(s) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(s).then(function () { toast('已複製 ' + s); }, function () { fallbackCopy(s); });
+      navigator.clipboard.writeText(s).then(function () { toast(t('toast_copied', [s])); }, function () { fallbackCopy(s); });
     } else fallbackCopy(s);
   }
   function fallbackCopy(s) {
     var ta = document.createElement('textarea');
     ta.value = s; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast('已複製 ' + s); } catch (e) { toast('複製失敗'); }
+    try { document.execCommand('copy'); toast(t('toast_copied', [s])); } catch (e) { toast(t('toast_copy_fail')); }
     ta.remove();
   }
 
@@ -62,13 +76,13 @@
       card.className = 'card';
       var remain = e.type === 'hotp' ? null : AuthCore.secondsRemaining(e.period || 30);
       card.innerHTML = '<div class="meta"><div class="issuer"></div><div class="acc"></div>' +
-        '<div class="code" title="點擊複製"></div></div>' +
-        (remain != null ? ringSvg(remain, e.period || 30) : '<button class="mini" data-act="next">HOTP<br>下一組</button>') +
-        '<div class="acts"><button class="mini" data-act="menu" title="是否顯示在右鍵選單">右鍵</button>' +
-        '<button class="mini" data-act="fill">填入</button>' +
-        '<button class="mini" data-act="edit">編輯</button>' +
-        '<button class="mini" data-act="del">刪除</button></div>';
-      card.querySelector('.issuer').textContent = e.issuer || '(無發行者)';
+        '<div class="code" title="' + t('code_title') + '"></div></div>' +
+        (remain != null ? ringSvg(remain, e.period || 30) : '<button class="mini" data-act="next">HOTP<br>' + t('btn_next') + '</button>') +
+        '<div class="acts"><button class="mini" data-act="menu" title="' + t('btn_context') + '">' + t('btn_context') + '</button>' +
+        '<button class="mini" data-act="fill">' + t('btn_fill') + '</button>' +
+        '<button class="mini" data-act="edit">' + t('btn_edit') + '</button>' +
+        '<button class="mini" data-act="del">' + t('btn_delete') + '</button></div>';
+      card.querySelector('.issuer').textContent = e.issuer || t('no_issuer');
       card.querySelector('.acc').textContent = e.name;
       var codeEl = card.querySelector('.code');
       var code = codes[e.id] || '…';
@@ -76,7 +90,7 @@
       codeEl.addEventListener('click', function () { copyText((codes[e.id] || '').replace(/\s/g, '')); });
       card.querySelector('[data-act="fill"]').addEventListener('click', function () { autofill(codes[e.id] || ''); });
       card.querySelector('[data-act="del"]').addEventListener('click', async function () {
-        if (!confirm('刪除「' + e.name + '」?')) return;
+        if (!confirm(t('confirm_delete', [e.name]))) return;
         entries = entries.filter(function (x) { return x.id !== e.id; });
         await AuthStore.saveAll(entries);
         await refreshCodes();
@@ -87,14 +101,14 @@
         e.showInMenu = (e.showInMenu === false) ? true : false;
         menuBtn.classList.toggle('off', e.showInMenu === false);
         await AuthStore.saveAll(entries);
-        toast(e.showInMenu === false ? '已從右鍵選單隱藏' : '已顯示於右鍵選單');
+        toast(e.showInMenu === false ? t('toast_hidden_menu') : t('toast_shown_menu'));
       });
       card.querySelector('[data-act="edit"]').addEventListener('click', async function () {
-        var name = prompt('帳號名稱:', e.name);
+        var name = prompt(t('prompt_name_label'), e.name);
         if (name === null) return;
-        var issuer = prompt('發行者(可留空):', e.issuer || '');
+        var issuer = prompt(t('prompt_issuer_label'), e.issuer || '');
         if (issuer === null) return;
-        e.name = String(name).trim() || '未命名';
+        e.name = String(name).trim() || t('default_name');
         e.issuer = String(issuer).trim();
         await AuthStore.saveAll(entries);
         await refreshCodes();
@@ -108,7 +122,7 @@
       list.appendChild(card);
     });
     var now = new Date();
-    $('clock').textContent = '更新於 ' + now.toLocaleTimeString();
+    $('clock').textContent = t('updated_at', [now.toLocaleTimeString()]);
   }
 
   async function autofill(code) {
@@ -124,25 +138,24 @@
   // ---- 掃描本頁 QR ----
   async function scanPage() {
     $('scanBar').classList.remove('hidden');
-    $('scanMsg').textContent = '正在掃描本頁 QRCode…';
+    $('scanMsg').textContent = t('scan_default');
     $('scanResults').classList.add('hidden');
     $('scanResults').innerHTML = '';
     try {
       var res = await chrome.runtime.sendMessage({ cmd: 'SCAN_ACTIVE_TAB' });
       if (!res || !res.ok) {
-        $('scanMsg').textContent = '掃描失敗:' + ((res && res.error) || '未知錯誤');
+        $('scanMsg').textContent = t('scan_fail', [(res && res.error) || '?']);
         return;
       }
       var otp = (res.data && res.data.otp) || [];
       if (!otp.length) {
         var all = (res.data && res.data.all) || [];
-        $('scanMsg').textContent = all.length ? '找到 ' + all.length + ' 個 QRCode,但都不是驗證器綁定碼' : '本頁找不到 QRCode,請確認已顯示綁定 QR 或改用右鍵選單點圖片掃描';
+        $('scanMsg').textContent = all.length ? t('scan_not_otp', [all.length]) : t('scan_none');
         return;
       }
-      $('scanMsg').textContent = '找到 ' + otp.length + ' 個綁定碼,選擇要加入的:';
+      $('scanMsg').textContent = t('scan_found', [otp.length]);
       var box = $('scanResults');
       box.classList.remove('hidden');
-      // 逐個解析預覽
       var parsed = [];
       otp.forEach(function (u) {
         if (/^otpauth-migration:/i.test(u)) {
@@ -152,37 +165,37 @@
           if (p) parsed.push(p);
         }
       });
-      if (!parsed.length) { $('scanMsg').textContent = 'QRCode 內容無法解析為驗證器帳號'; return; }
+      if (!parsed.length) { $('scanMsg').textContent = t('scan_unparsable'); return; }
       parsed.forEach(function (e) {
         var div = document.createElement('div');
         div.className = 'scan-item';
-        div.innerHTML = '<span></span><button class="btn small">＋ 加入</button>';
+        div.innerHTML = '<span></span><button class="btn small">' + t('btn_add_one') + '</button>';
         div.querySelector('span').textContent = (e.issuer ? e.issuer + ' · ' : '') + e.name;
         div.querySelector('button').addEventListener('click', async function () {
           var r = await AuthStore.addMany([e]);
           entries = await AuthStore.loadAll();
           await refreshCodes();
-          toast('已加入 (' + r.total + ' 組)');
+          toast(t('toast_added', [r.total]));
         });
         box.appendChild(div);
       });
-      // 一鍵全加入
       var allBtn = document.createElement('button');
       allBtn.className = 'btn primary';
-      allBtn.textContent = '全部加入 (' + parsed.length + ')';
+      allBtn.textContent = t('btn_add_all', [parsed.length]);
       allBtn.addEventListener('click', async function () {
         var r = await AuthStore.addMany(parsed);
         entries = await AuthStore.loadAll();
         await refreshCodes();
-        toast('已加入,共 ' + r.total + ' 組');
+        toast(t('toast_added_all', [r.total]));
       });
       box.appendChild(allBtn);
     } catch (e) {
-      $('scanMsg').textContent = '掃描失敗:' + e.message;
+      $('scanMsg').textContent = t('scan_fail', [e.message]);
     }
   }
 
   document.addEventListener('DOMContentLoaded', async function () {
+    localizeStatic();
     entries = await AuthStore.loadAll();
     await refreshCodes();
     setInterval(refreshCodes, 1000);
@@ -200,7 +213,7 @@
     $('btnSaveManual').addEventListener('click', async function () {
       try {
         var e = AuthCore.normalizeEntry({
-          name: $('fName').value.trim() || '未命名',
+          name: $('fName').value.trim() || t('default_name'),
           issuer: $('fIssuer').value.trim(),
           secret: $('fSecret').value,
           algorithm: $('fAlgo').value,
@@ -214,8 +227,8 @@
         $('addForm').classList.add('hidden');
         $('fName').value = ''; $('fIssuer').value = ''; $('fSecret').value = '';
         await refreshCodes();
-        toast('已新增');
-      } catch (err2) { toast('新增失敗:' + err2.message); }
+        toast(t('toast_saved'));
+      } catch (err2) { toast(t('toast_save_fail', [err2.message])); }
     });
   });
 })();

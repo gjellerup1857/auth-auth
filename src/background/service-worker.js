@@ -1,7 +1,10 @@
-/* service-worker.js — 右鍵選單(掃描 QR + 填入驗證碼) + 訊息中繼 (Brave/Chrome/Edge 通用 MV3) */
-importScripts('../common/auth-core.js');
+importScripts('../common/i18n.js', '../common/auth-core.js');
 
 var FILL_PREFIX = 'fill:';
+
+function t(key, subs) {
+  try { return I18n.t(key, subs); } catch (e) { return key; }
+}
 
 function entryTitle(e) {
   return (e.issuer ? e.issuer + ' · ' : '') + e.name;
@@ -13,17 +16,17 @@ function rebuildMenus() {
     chrome.contextMenus.removeAll(function () {
       chrome.contextMenus.create({
         id: 'scan-qr-bind',
-        title: '掃描此 QRCode 綁定到 2FA 驗證器',
+        title: t('menu_scan_image'),
         contexts: ['image']
       });
       chrome.contextMenus.create({
         id: 'scan-page-qr',
-        title: '掃描本頁 QRCode 綁定 2FA',
+        title: t('menu_scan_page'),
         contexts: ['page', 'frame']
       });
       chrome.contextMenus.create({
         id: 'fill-parent',
-        title: '填入 2FA 驗證碼',
+        title: t('menu_fill'),
         contexts: ['editable']
       });
       chrome.storage.local.get(['totp_entries_v1'], function (res) {
@@ -37,11 +40,11 @@ function rebuildMenus() {
             contexts: ['editable']
           });
         });
-        if (menu.length > 10) {
+        if (menu.length > 10 && menu.length) {
           chrome.contextMenus.create({
             id: 'fill-more',
             parentId: 'fill-parent',
-            title: '更多帳號… (另有 ' + (menu.length - 10) + ' 組)',
+            title: t('menu_more', [menu.length - 10]),
             contexts: ['editable']
           });
         }
@@ -49,7 +52,7 @@ function rebuildMenus() {
           chrome.contextMenus.create({
             id: 'fill-empty',
             parentId: 'fill-parent',
-            title: all.length ? '所有帳號已從右鍵選單隱藏 (在工具列圖示中開啟)' : '尚無帳號,請先掃描 QR 綁定',
+            title: all.length ? t('menu_all_hidden') : t('menu_no_account'),
             enabled: false,
             contexts: ['editable']
           });
@@ -62,7 +65,7 @@ function rebuildMenus() {
 function ensureContentScript(tabId) {
   return chrome.scripting.executeScript({
     target: { tabId: tabId },
-    files: ['lib/jsQR.min.js', 'src/common/auth-core.js', 'src/content/content.js']
+    files: ['lib/jsQR.min.js', 'src/common/i18n.js', 'src/common/auth-core.js', 'src/content/content.js']
   });
 }
 
@@ -168,7 +171,7 @@ chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
     (async function () {
       const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
       const tab = tabs[0];
-      if (!tab) { sendResponse({ ok: false, error: '找不到目前分頁' }); return; }
+      if (!tab) { sendResponse({ ok: false, error: t('err_no_tab') }); return; }
       try {
         const r = await chrome.tabs.sendMessage(tab.id, { cmd: 'SCAN_QR', srcUrl: null });
         sendResponse({ ok: true, data: r.data || r });
@@ -178,7 +181,7 @@ chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
           const r2 = await chrome.tabs.sendMessage(tab.id, { cmd: 'SCAN_QR', srcUrl: null });
           sendResponse({ ok: true, data: r2.data || r2 });
         } catch (e2) {
-          sendResponse({ ok: false, error: '無法讀取本頁(可能是 chrome:// 或瀏覽器設定頁,請改用截圖/上傳 QR 圖片)' });
+          sendResponse({ ok: false, error: t('err_unreadable') });
         }
       }
     })();

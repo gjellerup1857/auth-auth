@@ -11,16 +11,16 @@
   <div class="logo"><img src="../../icons/icon48.png" width="26" height="26" alt="Auth-Auth"></div>
   <div class="title">
     <div class="name">Auth-Auth</div>
-    <div class="sub">Brave · Chrome · Edge 通用</div>
+    <div class="sub" data-i18n="subtitle">Brave · Chrome · Edge 通用</div>
   </div>
-  <button id="btnScan" class="icon-btn" title="掃描本頁 QRCode 綁定" aria-label="掃描">
+  <button id="btnScan" class="icon-btn" title="掃描本頁 QRCode 綁定" aria-label="掃描" data-i18n-title="btn_scan_title">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M3 8V6a2 2 0 0 1 2-2h2"/><path d="M17 4h2a2 2 0 0 1 2 2v2"/>
       <path d="M3 16v2a2 2 0 0 0 2 2h2"/><path d="M17 20h2a2 2 0 0 0 2-2v-2"/>
       <line x1="7" y1="12" x2="17" y2="12"/><line x1="12" y1="7" x2="12" y2="17"/>
     </svg>
   </button>
-  <button id="btnManage" class="icon-btn" title="匯入 / 管理" aria-label="管理">
+  <button id="btnManage" class="icon-btn" title="匯入 / 管理" aria-label="管理" data-i18n-title="btn_manage_title">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="3"/>
       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -29,43 +29,44 @@
 </header>
 
 <div class="toolbar">
-  <input id="search" type="search" placeholder="搜尋帳號 / 發行者…" autocomplete="off">
-  <button id="btnAdd" class="btn small">＋ 手動新增</button>
+  <input id="search" type="search" placeholder="搜尋帳號 / 發行者…" autocomplete="off" data-i18n-placeholder="search_placeholder">
+  <button id="btnAdd" class="btn small" data-i18n="btn_add_manual">＋ 手動新增</button>
 </div>
 
 <div id="scanBar" class="scan-bar hidden">
-  <span id="scanMsg">正在掃描本頁 QRCode…</span>
-  <button id="scanClose" class="link">關閉</button>
+  <span id="scanMsg" data-i18n="scan_default">正在掃描本頁 QRCode…</span>
+  <button id="scanClose" class="link" data-i18n="btn_close">關閉</button>
 </div>
 <div id="scanResults" class="hidden"></div>
 
 <div class="add-form hidden" id="addForm">
-  <input id="fName" placeholder="帳號名稱 (例: user@gmail.com)">
-  <input id="fIssuer" placeholder="發行者 (例: Google / GitHub)">
-  <input id="fSecret" placeholder="金鑰 Secret (Base32)" spellcheck="false">
+  <input id="fName" placeholder="帳號名稱 (例: user@gmail.com)" data-i18n-placeholder="f_name_placeholder">
+  <input id="fIssuer" placeholder="發行者 (例: Google / GitHub)" data-i18n-placeholder="f_issuer_placeholder">
+  <input id="fSecret" placeholder="金鑰 Secret (Base32)" spellcheck="false" data-i18n-placeholder="f_secret_placeholder">
   <div class="row">
     <select id="fAlgo"><option value="SHA1">SHA1</option><option value="SHA256">SHA256</option><option value="SHA512">SHA512</option></select>
     <select id="fDigits"><option value="6">6 位</option><option value="8">8 位</option></select>
-    <input id="fPeriod" type="number" min="10" max="120" value="30" title="週期(秒)">
+    <input id="fPeriod" type="number" min="10" max="120" value="30" title="週期(秒)" data-i18n-title="period_title">
   </div>
   <div class="row">
-    <button id="btnSaveManual" class="btn primary">儲存</button>
-    <button id="btnCancelManual" class="btn">取消</button>
+    <button id="btnSaveManual" class="btn primary" data-i18n="btn_save">儲存</button>
+    <button id="btnCancelManual" class="btn" data-i18n="btn_cancel">取消</button>
   </div>
 </div>
 
 <main id="list"></main>
 <div id="empty" class="empty hidden">
-  <p>還沒有任何帳號</p>
-  <p class="hint">點右上掃描按鈕掃描網頁上的綁定 QRCode,<br>或點右上設定按鈕匯入所有 Authenticator 金鑰。</p>
+  <p data-i18n="empty_title">還沒有任何帳號</p>
+  <p class="hint"><span data-i18n="empty_hint_1">點右上掃描按鈕掃描網頁上的綁定 QRCode,</span><br><span data-i18n="empty_hint_2">或點右上設定按鈕匯入所有 Authenticator 金鑰。</span></p>
 </div>
 
 <footer>
-  <button id="btnCopyAll" class="link">複製全部代碼</button>
+  <button id="btnCopyAll" class="link" data-i18n="btn_copy_all">複製全部代碼</button>
   <span id="clock"></span>
 </footer>
 
 <script src="../../lib/jsQR.min.js"></script>
+<script src="../common/i18n.js"></script>
 <script src="../common/auth-core.js"></script>
 <script src="../common/store.js"></script>
 <script src="popup.js"></script>

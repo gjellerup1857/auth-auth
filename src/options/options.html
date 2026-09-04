@@ -3,71 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2FA 驗證器 — 匯入 / 管理</title>
+<title data-i18n="opt_title">Auth-Auth — 匯入 / 管理</title>
 <link rel="stylesheet" href="options.css">
 </head>
 <body>
 <div class="wrap">
-  <h1>Auth-Auth — 匯入 / 管理</h1>
-  <p class="muted">支援 Brave / Chrome / Edge。所有資料只存在本機 <code>chrome.storage.local</code>,不會上傳。</p>
+  <h1 data-i18n="opt_title">Auth-Auth — 匯入 / 管理</h1>
+  <p class="muted"><span data-i18n="privacy_prefix">支援 Brave / Chrome / Edge。所有資料只存在本機 </span><code>chrome.storage.local</code><span data-i18n="privacy_suffix">,不會上傳。</span></p>
 
   <section class="card">
-    <h2>① 從網頁 QRCode 綁定</h2>
-    <p>當網站顯示「綁定 Google 驗證器 / Authenticator」QRCode 時,有三種方式:</p>
+    <h2 data-i18n="qr_sec_title">① 從網頁 QRCode 綁定</h2>
+    <p data-i18n="qr_when">當網站顯示「綁定 Google 驗證器 / Authenticator」QRCode 時,有三種方式:</p>
     <ol>
-      <li>在 QRCode 圖片上按 <b>右鍵 → 掃描此 QRCode 綁定到 2FA 驗證器</b></li>
-      <li>開插件 popup 按右上<b>掃描按鈕</b>掃描整頁</li>
-      <li>把 QRCode <b>截圖存檔後</b>用下方上傳辨識</li>
+      <li data-i18n="qr_way1">在 QRCode 圖片上按右鍵 →「掃描此 QRCode 綁定到 2FA 驗證器」</li>
+      <li data-i18n="qr_way2">開插件 popup 按右上掃描按鈕掃描整頁</li>
+      <li data-i18n="qr_way3">把 QRCode 截圖存檔後用下方上傳辨識</li>
     </ol>
     <div class="row">
       <input type="file" id="qrFile" accept="image/*">
-      <button id="btnDecodeFile" class="btn">辨識圖片 QRCode</button>
+      <button id="btnDecodeFile" class="btn" data-i18n="btn_decode_file">辨識圖片 QRCode</button>
     </div>
     <div id="qrPreview"></div>
     <canvas id="qrCanvas" style="display:none"></canvas>
   </section>
 
   <section class="card">
-    <h2>② 匯入所有 Authenticator 金鑰</h2>
-    <p>自動識別以下格式,可多筆一次貼上:</p>
+    <h2 data-i18n="import_sec_title">② 匯入所有 Authenticator 金鑰</h2>
+    <p data-i18n="import_intro">自動識別以下格式,可多筆一次貼上:</p>
     <ul class="fmt">
-      <li><code>otpauth://totp/…?secret=XXX</code> (Google / Microsoft / 1Password 匯出)</li>
-      <li><code>otpauth-migration://offline?data=…</code> (Google Authenticator「匯出帳號」QR)</li>
-      <li>JSON (Aegis / 2FAS / Authy / Bitwarden 匯出)</li>
-      <li>CSV: <code>名稱,Secret,發行者</code></li>
-      <li>純 Secret (Base32),一行一組</li>
+      <li><code>otpauth://totp/…?secret=XXX</code> <span data-i18n="fmt_otp_desc">(Google / Microsoft / 1Password 匯出)</span></li>
+      <li><code>otpauth-migration://offline?data=…</code> <span data-i18n="fmt_mig_desc">(Google Authenticator「匯出帳號」QR)</span></li>
+      <li>JSON <span data-i18n="fmt_json_desc">(Aegis / 2FAS / Authy / Bitwarden 匯出)</span></li>
+      <li>CSV: <code data-i18n="fmt_csv_desc">名稱,Secret,發行者</code></li>
+      <li data-i18n="fmt_plain_desc">純 Secret (Base32),一行一組</li>
     </ul>
-    <textarea id="importText" rows="7" placeholder="把匯出的 otpauth://、migration://、JSON、CSV 貼在這裡,一行一組也可以…"></textarea>
+    <textarea id="importText" rows="7" placeholder="把匯出的 otpauth://、migration://、JSON、CSV 貼在這裡,一行一組也可以…" data-i18n-placeholder="textarea_placeholder"></textarea>
     <div class="row">
-      <button id="btnPreview" class="btn">預覽解析</button>
-      <button id="btnImport" class="btn primary">確認匯入</button>
+      <button id="btnPreview" class="btn" data-i18n="btn_preview">預覽解析</button>
+      <button id="btnImport" class="btn primary" data-i18n="btn_import">確認匯入</button>
       <input type="file" id="importFile" accept=".json,.csv,.txt,.png,.jpg,.jpeg,.webp">
     </div>
     <div id="preview"></div>
   </section>
 
   <section class="card">
-    <h2>③ 已儲存帳號 (<span id="count">0</span>)</h2>
-    <p class="muted">勾選「右鍵」可控制該帳號是否出現在網頁右鍵選單中(建議只勾常用的)。</p>
+    <h2><span data-i18n="manage_sec_title">③ 已儲存帳號</span> (<span id="count">0</span>)</h2>
+    <p class="muted" data-i18n="manage_hint">勾選「右鍵」可控制該帳號是否出現在網頁右鍵選單中(建議只勾常用的)。</p>
     <div class="row">
-      <input id="search2" placeholder="搜尋…">
-      <button id="btnExportJson" class="btn small">匯出 JSON</button>
-      <button id="btnExportUri" class="btn small">匯出 otpauth.txt</button>
-      <button id="btnWipe" class="btn danger small">清空全部</button>
+      <input id="search2" placeholder="搜尋…" data-i18n-placeholder="search2_placeholder">
+      <button id="btnExportJson" class="btn small" data-i18n="btn_export_json">匯出 JSON</button>
+      <button id="btnExportUri" class="btn small" data-i18n="btn_export_uri">匯出 otpauth.txt</button>
+      <button id="btnWipe" class="btn danger small" data-i18n="btn_wipe">清空全部</button>
     </div>
     <div id="manageList"></div>
   </section>
 
   <section class="card">
-    <h2>安裝方式 (三個瀏覽器通用)</h2>
+    <h2 data-i18n="install_sec_title">安裝方式 (三個瀏覽器通用)</h2>
     <ol>
-      <li>Brave: <code>brave://extensions</code> → 開「開發人員模式」→「載入未封裝項目」選此資料夾</li>
-      <li>Chrome: <code>chrome://extensions</code> 同上</li>
-      <li>Edge: <code>edge://extensions</code> → 開「開發人員模式」同上</li>
+      <li>Brave: <code>brave://extensions</code> <span data-i18n="install_open">→ 開「開發人員模式」→「載入未封裝項目」選此資料夾</span></li>
+      <li>Chrome: <code>chrome://extensions</code> <span data-i18n="install_same">同上</span></li>
+      <li>Edge: <code>edge://extensions</code> <span data-i18n="install_same">同上</span></li>
     </ol>
+    <p class="muted" data-i18n="install_note">本專案刻意不需編譯,資料夾載入即可用。</p>
   </section>
 </div>
 <script src="../../lib/jsQR.min.js"></script>
+<script src="../common/i18n.js"></script>
 <script src="../common/auth-core.js"></script>
 <script src="../common/store.js"></script>
 <script src="options.js"></script>

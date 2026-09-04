@@ -9,13 +9,24 @@
 
   var BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
+  // 翻譯助手:有 I18n 時翻譯,否則回傳預設字串 (例: node 測試環境)
+  function tr(key, def, subs) {
+    try {
+      if (typeof I18n !== 'undefined' && I18n && typeof I18n.t === 'function') {
+        var v = I18n.t(key, subs);
+        if (v && v !== key) return v;
+      }
+    } catch (e) { /* ignore */ }
+    return def;
+  }
+
   function cleanSecret(s) {
     return String(s || '').toUpperCase().replace(/[\s\-_=]/g, '').replace(/[^A-Z2-7]/g, '');
   }
 
   function base32Decode(input) {
     var clean = cleanSecret(input);
-    if (!clean) throw new Error('Secret 為空');
+    if (!clean) throw new Error(tr('err_secret_empty', 'Secret 為空'));
     var bits = 0, value = 0, bytes = [];
     for (var i = 0; i < clean.length; i++) {
       var idx = BASE32_ALPHABET.indexOf(clean[i]);
@@ -58,7 +69,7 @@
       var buf = Buffer.from(s, 'base64');
       return new Uint8Array(buf);
     }
-    throw new Error('環境不支援 base64 解碼');
+    throw new Error(tr('err_b64_decode', '環境不支援 base64 解碼'));
   }
 
   function bytesToBase64(bytes) {
@@ -66,7 +77,7 @@
     for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     if (typeof btoa === 'function') return btoa(bin);
     if (typeof Buffer !== 'undefined') return Buffer.from(bytes).toString('base64');
-    throw new Error('環境不支援 base64 編碼');
+    throw new Error(tr('err_b64_encode', '環境不支援 base64 編碼'));
   }
 
   function counterBytes(counter) {
@@ -92,7 +103,7 @@
     if (a === 'SHA256') algoName = 'SHA-256';
     else if (a === 'SHA512') algoName = 'SHA-512';
     else algoName = 'SHA-1';
-    if (!subtle) return Promise.reject(new Error('此環境不支援 WebCrypto'));
+    if (!subtle) return Promise.reject(new Error(tr('err_webcrypto', '此環境不支援 WebCrypto')));
     return subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: { name: algoName } }, false, ['sign'])
       .then(function (key) { return subtle.sign('HMAC', key, msgBytes); })
       .then(function (sig) { return new Uint8Array(sig); });
@@ -143,7 +154,7 @@
     } catch (e) {
       return Promise.reject(e);
     }
-    if (!secretBytes.length) return Promise.reject(new Error('Secret 無效'));
+    if (!secretBytes.length) return Promise.reject(new Error(tr('err_secret_undecode', 'Secret 無效')));
     return hotp(secretBytes, counter, entry.algorithm || 'SHA1', entry.digits || 6, entry.type);
   }
 
@@ -162,7 +173,7 @@
   function normalizeEntry(raw) {
     var e = {
       id: raw.id || uid(),
-      name: String(raw.name || raw.label || raw.account || '未命名').slice(0, 120),
+      name: String(raw.name || raw.label || raw.account || tr('default_name', '未命名')).slice(0, 120),
       issuer: String(raw.issuer || '').slice(0, 120),
       secret: cleanSecret(raw.secret || ''),
       algorithm: String(raw.algorithm || 'SHA1').toUpperCase().replace(/-/g, ''),
@@ -181,12 +192,12 @@
   }
 
   function validateEntry(e) {
-    if (!e.secret || e.secret.length < 8) return 'Secret 太短或無效(至少 8 個 base32 字元)';
+    if (!e.secret || e.secret.length < 8) return tr('err_secret_short', 'Secret 太短或無效(至少 8 個 base32 字元)');
     try {
       var b = base32Decode(e.secret);
-      if (!b.length) return 'Secret 無法解碼';
+      if (!b.length) return tr('err_secret_undecode', 'Secret 無法解碼');
     } catch (err) {
-      return 'Secret 格式錯誤:' + err.message;
+      return tr('err_secret_format', 'Secret 格式錯誤:$1', [err.message]);
     }
     return null;
   }
@@ -223,7 +234,7 @@
     }
     if (!params.secret) return null;
     return normalizeEntry({
-      name: name || issuer || '未命名',
+      name: name || issuer || tr('default_name', '未命名'),
       issuer: issuer || '',
       secret: params.secret,
       algorithm: (params.algorithm || 'SHA1'),
@@ -255,7 +266,7 @@
       result += (b & 0x7f) * Math.pow(2, shift);
       shift += 7;
       if ((b & 0x80) === 0) break;
-      if (shift > 63) throw new Error('varint 過長');
+      if (shift > 63) throw new Error(tr('err_varint', 'varint 過長'));
     }
     return { value: result, next: i };
   }
@@ -282,7 +293,7 @@
         else if (field === 2) out.name = str;
         else if (field === 3) out.issuer = str;
       } else {
-        throw new Error('不支援的 wire type ' + wire);
+        throw new Error(tr('err_wire', '不支援的 wire type $1', [wire]));
       }
     }
     return out;
@@ -311,7 +322,7 @@
           var p = parseOtpParameters(payload);
           if (p.secret && p.secret.length) {
             entries.push(normalizeEntry({
-              name: p.name || p.issuer || '匯入帳號',
+              name: p.name || p.issuer || tr('imported_name', '匯入帳號'),
               issuer: p.issuer || '',
               secret: base32Encode(p.secret),
               algorithm: ALGO[p.algorithm] || 'SHA1',
@@ -347,7 +358,7 @@
   function detectAndParseImport(text) {
     var entries = [], errors = [];
     var s = String(text || '').trim();
-    if (!s) return { entries: entries, errors: ['內容為空'] };
+    if (!s) return { entries: entries, errors: [tr('err_empty_content', '內容為空')] };
 
     // 1) 試 JSON
     if (/^[\s]*[\[{]/.test(s)) {
@@ -359,12 +370,12 @@
             if (typeof it === 'string') {
               var fromStr = parseOneLine(it);
               if (fromStr) entries.push(fromStr);
-              else errors.push('第' + (i + 1) + '筆:無法解析');
+              else errors.push(tr('err_item_unparse', '第 $1 筆:無法解析', [i + 1]));
             } else if (it && typeof it === 'object') {
               // 相容 Authy / Bitwarden / 2FAS / Aegis / Google 匯出
               var cand = it.secret || it.seed || it.key || it.uri || it.otpauth || it.url || '';
               var base = {
-                name: it.name || it.label || it.account || it.accountName || it.title || it.service || '匯入帳號',
+                name: it.name || it.label || it.account || it.accountName || it.title || it.service || tr('imported_name', '匯入帳號'),
                 issuer: it.issuer || it.service || it.provider || '',
                 secret: typeof cand === 'string' && /^otpauth:/i.test(cand) ? '' : cand,
                 algorithm: it.algorithm || it.algo || 'SHA1',
@@ -375,16 +386,16 @@
               };
               if (typeof cand === 'string' && /^otpauth:/i.test(cand)) {
                 var p = parseOtpAuthUrl(cand);
-                if (p) { if (!p.name || p.name === '未命名') p.name = base.name; if (!p.issuer) p.issuer = base.issuer; entries.push(p); }
-                else errors.push('第' + (i + 1) + '筆:otpauth 解析失敗');
+                if (p) { if (!p.name || p.name === tr('default_name', '未命名')) p.name = base.name; if (!p.issuer) p.issuer = base.issuer; entries.push(p); }
+                else errors.push(tr('err_item_otp', '第 $1 筆:otpauth 解析失敗', [i + 1]));
               } else if (typeof cand === 'string' && /^otpauth-migration:/i.test(cand)) {
                 var mm2 = parseMigrationUrl(cand);
                 if (mm2.length) entries.push.apply(entries, mm2);
-                else errors.push('第' + (i + 1) + '筆:migration 解析失敗');
+                else errors.push(tr('err_item_migration', '第 $1 筆:migration 解析失敗', [i + 1]));
               } else {
                 var n = normalizeEntry(base);
                 var err = validateEntry(n);
-                if (err) errors.push('第' + (i + 1) + '筆:' + err);
+                if (err) errors.push(tr('err_item_invalid', '第 $1 筆:$2', [i + 1, err]));
                 else entries.push(n);
               }
             }
@@ -410,18 +421,18 @@
           if (/^otpauth-migration:/i.test(u)) {
             var ms = parseMigrationUrl(u);
             if (ms.length) entries.push.apply(entries, ms);
-            else errors.push('第' + (idx + 1) + '行:migration QR 無內容');
+            else errors.push(tr('err_line_migration', '第 $1 行:migration QR 無內容', [idx + 1]));
           } else {
             var p = parseOtpAuthUrl(u);
             if (p) entries.push(p);
-            else errors.push('第' + (idx + 1) + '行:otpauth 解析失敗');
+            else errors.push(tr('err_line_otp', '第 $1 行:otpauth 解析失敗', [idx + 1]));
           }
         });
         return;
       }
       var one = parseOneLine(t);
       if (one) entries.push(one);
-      else errors.push('第' + (idx + 1) + '行:無法識別,應為 otpauth://、migration://、CSV 或 Base32 secret');
+      else errors.push(tr('err_line_unknown', '第 $1 行:無法識別,應為 otpauth://、migration://、CSV 或 Base32 secret', [idx + 1]));
     });
     return { entries: entries, errors: errors };
   }
@@ -451,7 +462,7 @@
         if (secretIdx >= 0) {
           var nameIdx = secretIdx === 0 ? 1 : 0;
           cand = normalizeEntry({
-            name: cols[nameIdx] || '匯入帳號',
+            name: cols[nameIdx] || tr('imported_name', '匯入帳號'),
             secret: cols[secretIdx],
             issuer: cols.length >= 3 ? (cols[2] && secretIdx !== 2 ? cols[2] : '') : '',
             algorithm: cols[3] || 'SHA1',
@@ -472,7 +483,7 @@
     }
     var only = cleanSecret(t);
     if (only.length >= 8 && /^[A-Z2-7]+$/.test(only)) {
-      var cand3 = normalizeEntry({ name: '匯入帳號', secret: only });
+      var cand3 = normalizeEntry({ name: tr('imported_name', '匯入帳號'), secret: only });
       if (!validateEntry(cand3)) return cand3;
     }
     return null;
