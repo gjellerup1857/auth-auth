@@ -49,6 +49,12 @@ On any 2FA login form, right-click inside the input → **“填入 2FA 驗證�
 - Export backup as JSON or as `otpauth://` .txt
 - Light theme, clean SVG icons, zero emoji in the UI
 
+## Screenshots
+
+| Popup — live codes with countdown rings | Options — import & QR decode | Options — account management |
+|---|---|---|
+| ![Popup](screenshots/popup.png) | ![Options import](screenshots/options-import.png) | ![Options manage](screenshots/options-manage.png) |
+
 ## Privacy
 
 - All secrets live in **`chrome.storage.local`** only — nothing is ever sent anywhere.
@@ -69,6 +75,7 @@ No building step is required — the repo is ready to load as-is by design.
 ```
 manifest.json                 MV3 manifest (no build tooling required)
 icons/                        16 / 32 / 48 / 128 px (rounded, transparent)
+screenshots/                  product interface shots (popup + options pages)
 lib/jsQR.min.js               bundled offline QR decoder (jsQR 1.4.0)
 src/common/auth-core.js       Zero-dependency TOTP/HOTP/otpauth/migration/import parser
 src/common/store.js           chrome.storage.local wrapper

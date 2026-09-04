@@ -49,6 +49,12 @@
 - 匯出備份:JSON 或 `otpauth://` .txt
 - 淺色主題、簡潔 SVG 圖示、介面零表情符號
 
+## 介面截圖
+
+| Popup — 即時代碼與倒數環 | 設定頁 — 匯入與 QR 辨識 | 設定頁 — 帳號管理 |
+|---|---|---|
+| ![Popup](screenshots/popup.png) | ![Options import](screenshots/options-import.png) | ![Options manage](screenshots/options-manage.png) |
+
 ## 隱私
 
 - 所有金鑰只存於本機 `chrome.storage.local`,**絕不外傳**。
@@ -68,6 +74,7 @@
 ```
 manifest.json                 MV3 manifest(無需建置工具)
 icons/                        16 / 32 / 48 / 128(圓角、透明)
+screenshots/                  產品介面截圖(popup 與設定頁)
 lib/jsQR.min.js               打包的離線 QR 解碼器 (jsQR 1.4.0)
 src/common/auth-core.js       零依賴 TOTP/HOTP/otpauth/migration/匯入解析核心
 src/common/store.js           chrome.storage.local 封裝
