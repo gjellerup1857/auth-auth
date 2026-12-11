@@ -1,6 +1,6 @@
 # Auth-Auth — Cross-Browser Authenticator / 2FA Extension
 
-A privacy-first, offline-capable **Manifest V3 browser extension** for Chrome, Edge, and Brave. It stores your TOTP/HOTP/Steam Guard secrets locally, imports keys from **every major authenticator**, and lets you **scan on-page QR codes to bind new accounts** — all without any server.
+**Auth-Auth** is a privacy-first, serverless 2FA authenticator extension for Chrome, Edge, and Brave, built with zero-build vanilla JavaScript (Manifest V3, WebCrypto, `chrome.storage.local`) so you can manage all two-factor keys completely offline without a phone or cloud sync. It supports TOTP (SHA1/256/512), HOTP, and Steam Guard, auto-imports from major authenticators (including Google Authenticator `otpauth-migration://` protobuf, JSON, CSV, and Base32), and adds on-page QR code scanning (`BarcodeDetector` + bundled offline `jsQR`), one-click right-click autofill (including split 6-box OTP forms), and a 5-language UI.
 
 > 繁體中文版說明請見 [README.zh-Hant.md](README.zh-Hant.md)
 
@@ -24,16 +24,16 @@ Duplicates are skipped automatically. You get a preview before committing the im
 ### 📷 Scan page QR codes to bind
 When a site shows an "Add to Google Authenticator" QR code, bind it without touching your phone:
 
-1. **Right-click on the QR image** → “掃描此 QRCode 綁定到 2FA 驗證器”
+1. **Right-click on the QR image** → “Scan this QR code to bind to the 2FA authenticator”
 2. **Open the popup and hit the scan button** — auto-detects `<img>`, `<canvas>` and QR links in the page text
 3. **Upload a screenshot** of the QR in the options page
 
 Scanning uses the native `BarcodeDetector` when available, with the bundled offline `jsQR` decoder (including inverted/dark-mode re-scan) as fallback.
 
 ### ⚡ Fill codes with a right click
-On any 2FA login form, right-click inside the input → **“填入 2FA 驗證碼”** → pick the account. The live code is computed in the background and typed into the *focused field* — including split 6-box OTP forms.
+On any 2FA login form, right-click inside the input → **“Fill in the 2FA code”** → pick the account. The live code is computed in the background and typed into the *focused field* — including split 6-box OTP forms.
 
-- The submenu is fully customizable — toggle each account's visibility from the popup or options page (**右鍵** switch)
+- The submenu is fully customizable — toggle each account's visibility from the popup or options page (**Menu** switch)
 - The menu updates automatically as you add/edit/delete accounts
 
 ### 🔐 Algorithms
@@ -45,7 +45,7 @@ On any 2FA login form, right-click inside the input → **“填入 2FA 驗證�
 ### ✏️ Account management
 - Edit **name & issuer** anytime (popup or options page)
 - Search, sort-free list with per-account countdown rings
-- Click a code to copy · “複製全部代碼” (copy-all) · one-click **fill into the current page**
+- Click a code to copy · “Copy all codes” · one-click **fill into the current page**
 - Export backup as JSON or as `otpauth://` .txt
 - Light theme, clean SVG icons, zero emoji in the UI
 - **Internationalized UI** — Traditional Chinese, Simplified Chinese, English, Japanese, Korean (auto-follows your browser language; override anytime from the options page; all strings live in `_locales/`)
@@ -67,7 +67,7 @@ On any 2FA login form, right-click inside the input → **“填入 2FA 驗證�
 
 1. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`)
 2. Toggle **Developer mode** (top right)
-3. **Load unpacked** → select the `authenticator-extension/` folder
+3. **Load unpacked** → select the repository folder directly containing `manifest.json` and `_locales/` (extract the full ZIP first if downloaded as an archive)
 
 No building step is required — the repo is ready to load as-is by design.
 
@@ -75,11 +75,14 @@ No building step is required — the repo is ready to load as-is by design.
 
 ```
 manifest.json                 MV3 manifest (no build tooling required)
+_locales/                     5-language UI translations (en, ja, ko, zh_CN, zh_TW)
 icons/                        16 / 32 / 48 / 128 px (rounded, transparent)
 screenshots/                  product interface shots (popup + options pages)
 lib/jsQR.min.js               bundled offline QR decoder (jsQR 1.4.0)
 src/common/auth-core.js       Zero-dependency TOTP/HOTP/otpauth/migration/import parser
 src/common/store.js           chrome.storage.local wrapper
+src/common/i18n.js            Unified translation helper (auto browser locale + manual override)
+src/common/locales.js         Pre-generated translation dictionary bundled from _locales/
 src/popup/                    Code list, scanning, manual add (light theme)
 src/options/                  Import/export, upload-QR decode, manage accounts
 src/content/content.js        Page QR scanning + focused-field code filling

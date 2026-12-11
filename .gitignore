@@ -1,5 +1,6 @@
 # OS and editor files
 .DS_Store
+**/.DS_Store
 Thumbs.db
 .vscode/
 .idea/
@@ -17,14 +18,5 @@ node_modules/
 dist/
 build/
 
-
-
-
-
-
-
-
-
-
-
-
+# Local agent runtime
+.agents/

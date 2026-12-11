@@ -1,6 +1,6 @@
 # Auth-Auth — 跨瀏覽器 2FA 驗證器擴充功能
 
-免伺服器、隱私優先的 **Manifest V3 擴充功能**,適用 Chrome / Edge / Brave。所有金鑰只存本機,可匯入各大 Authenticator 的所有 2FA 金鑰,並**直接掃描網頁 QRCode 綁定新帳號**。
+**Auth-Auth** 是一款免伺服器、隱私優先的跨瀏覽器（Chrome / Edge / Brave）2FA 驗證器擴充功能，以零建置原生 JavaScript（Manifest V3、WebCrypto、`chrome.storage.local`）打造，讓使用者無須依賴手機或雲端即可在電腦端離線管理所有兩步驟驗證金鑰。它支援 TOTP（SHA1/256/512）、HOTP 與 Steam Guard，能萬用匯入各大驗證器（含 Google Authenticator `otpauth-migration://` protobuf、JSON、CSV、Base32），並提供網頁 QR Code 即時掃描綁定（原生 `BarcodeDetector` + 離線 `jsQR` 備援）、右鍵一鍵填入驗證碼（相容 6 格分散式 OTP 輸入框）與 5 語系即時切換。
 
 > English version: [README.md](README.md)
 
@@ -66,7 +66,7 @@
 
 1. 打開 `chrome://extensions`(或 `edge://extensions`、`brave://extensions`)
 2. 開啟右上角「開發人員模式」
-3. 點「載入未封裝項目」→ 選擇 `authenticator-extension/` 資料夾
+3. 點「載入未封裝項目」→ 選擇直接包含 `manifest.json` 與 `_locales/` 的專案根目錄（若為 ZIP 下載請先完整解壓縮）
 
 本專案刻意不需編譯,資料夾載入即可用。
 
@@ -74,11 +74,14 @@
 
 ```
 manifest.json                 MV3 manifest(無需建置工具)
+_locales/                     5 語系翻譯檔 (en、ja、ko、zh_CN、zh_TW)
 icons/                        16 / 32 / 48 / 128(圓角、透明)
 screenshots/                  產品介面截圖(popup 與設定頁)
 lib/jsQR.min.js               打包的離線 QR 解碼器 (jsQR 1.4.0)
 src/common/auth-core.js       零依賴 TOTP/HOTP/otpauth/migration/匯入解析核心
 src/common/store.js           chrome.storage.local 封裝
+src/common/i18n.js            統一多語系介面入口(跟隨瀏覽器或手動切換)
+src/common/locales.js         由 _locales/ 產生的內嵌多語系字典
 src/popup/                    代碼列表、掃描、手動新增(淺色主題)
 src/options/                  匯入/匯出、上傳 QR 辨識、帳號管理
 src/content/content.js        頁面 QR 掃描 + 聚焦欄位填入
